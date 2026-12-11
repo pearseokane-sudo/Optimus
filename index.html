@@ -451,16 +451,16 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight cyber-text-gradient">Training Log History</h1>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Review past sessions, export your Home Screen icon, or reset logs.</p>
+        <!-- TAB 3: WORKOUT HISTORY -->
+        <section id="tab-history" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight cyber-text-gradient">Training Log History</h1>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Review past sessions, repeat workouts, or reset your logs.</p>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="openIconModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-xs font-bold shadow-md shadow-cyan-500/20 flex items-center gap-1.5 transition">
-                        <i data-lucide="image" class="w-3.5 h-3.5"></i> Get icon.png (512px)
-                    </button>
-                    <button onclick="clearAllLogsAndPBs()" class="px-3.5 py-2 rounded-xl bg-rose-500/10 border border-rose-500/25 hover:bg-rose-500/20 text-xs font-semibold text-rose-600 dark:text-rose-400 transition">
-                        Clear All Logs & PBs
-                    </button>
-                </div>
+                <button onclick="clearAllLogsAndPBs()" class="px-3.5 py-2 rounded-xl bg-rose-500/10 border border-rose-500/25 hover:bg-rose-500/20 text-xs font-semibold text-rose-600 dark:text-rose-400 self-start sm:self-auto transition">
+                    Clear All Logs & PBs
+                </button>
             </div>
 
             <div id="history-list" class="space-y-4"></div>
@@ -593,27 +593,6 @@
                 </select>
                 <button onclick="addCustomExercise()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-sm font-semibold hover:opacity-90">Add</button>
             </div>
-        </div>
-    </div>
-
-    <!-- Modal: Save 512px PNG Home Screen Icon -->
-    <div id="icon-modal" class="hidden fixed inset-0 z-[75] bg-[#070913]/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-[#0d1122] border border-slate-200 dark:border-cyan-500/30 rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-4 text-center">
-            <div class="flex items-center justify-between">
-                <h3 class="font-extrabold text-base">Optimus 512px App Icon</h3>
-                <button onclick="closeIconModal()" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#131933]">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <div class="flex flex-col items-center py-2">
-                <img id="modal-icon-preview" alt="Optimus 512px PNG Icon" class="w-36 h-36 rounded-3xl shadow-xl shadow-cyan-500/30 border border-cyan-400/40">
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed">
-                    Tap <strong>Download icon.png</strong> below—or <strong>press &amp; hold</strong> the glowing image above and select <strong>Save image</strong> to save it to your S24!
-                </p>
-            </div>
-            <button onclick="downloadIconPng()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold text-sm shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2">
-                <i data-lucide="download" class="w-4 h-4"></i> Download icon.png
-            </button>
         </div>
     </div>
 
@@ -1067,123 +1046,6 @@
             calculate1RM();
             calculatePlates();
             showToast(`Switched units to ${state.unit.toUpperCase()}`);
-        }
-
-        function initHomeScreenAssets() {
-            try {
-                const canvas = document.createElement('canvas');
-                canvas.width = 512;
-                canvas.height = 512;
-                const ctx = canvas.getContext('2d');
-
-                const bgGrad = ctx.createRadialGradient(256, 230, 30, 256, 256, 360);
-                bgGrad.addColorStop(0, '#132044');
-                bgGrad.addColorStop(0.65, '#090e1f');
-                bgGrad.addColorStop(1, '#04060d');
-                ctx.fillStyle = bgGrad;
-                ctx.fillRect(0, 0, 512, 512);
-
-                const neonGrad = ctx.createLinearGradient(80, 80, 432, 432);
-                neonGrad.addColorStop(0, '#00f0ff');
-                neonGrad.addColorStop(0.5, '#6366f1');
-                neonGrad.addColorStop(1, '#a855f7');
-
-                ctx.save();
-                ctx.shadowColor = '#00f0ff';
-                ctx.shadowBlur = 24;
-                ctx.strokeStyle = neonGrad;
-                ctx.lineWidth = 11;
-                ctx.beginPath();
-                ctx.arc(256, 256, 194, 0, Math.PI * 2);
-                ctx.stroke();
-
-                ctx.shadowColor = '#a855f7';
-                ctx.shadowBlur = 16;
-                ctx.lineWidth = 4.5;
-                ctx.beginPath();
-                ctx.arc(256, 256, 174, 0, Math.PI * 2);
-                ctx.stroke();
-                ctx.restore();
-
-                ctx.save();
-                ctx.shadowColor = '#00f0ff';
-                ctx.shadowBlur = 18;
-                ctx.strokeStyle = neonGrad;
-                ctx.lineWidth = 20;
-                ctx.beginPath();
-                ctx.roundRect(220, 196, 72, 120, 36);
-                ctx.stroke();
-                ctx.restore();
-
-                ctx.fillStyle = neonGrad;
-                ctx.beginPath();
-                ctx.roundRect(144, 246, 62, 20, 8);
-                ctx.roundRect(306, 246, 62, 20, 8);
-                ctx.fill();
-
-                ctx.save();
-                ctx.shadowColor = '#00f0ff';
-                ctx.shadowBlur = 12;
-                ctx.fillStyle = '#00f0ff';
-                ctx.beginPath();
-                ctx.roundRect(126, 210, 15, 92, 6);
-                ctx.fill();
-
-                ctx.fillStyle = '#818cf8';
-                ctx.beginPath();
-                ctx.roundRect(105, 222, 14, 68, 5);
-                ctx.fill();
-
-                ctx.fillStyle = '#a855f7';
-                ctx.beginPath();
-                ctx.roundRect(87, 234, 11, 44, 4);
-                ctx.fill();
-
-                ctx.fillStyle = '#a855f7';
-                ctx.beginPath();
-                ctx.roundRect(371, 210, 15, 92, 6);
-                ctx.fill();
-
-                ctx.fillStyle = '#818cf8';
-                ctx.beginPath();
-                ctx.roundRect(393, 222, 14, 68, 5);
-                ctx.fill();
-
-                ctx.fillStyle = '#00f0ff';
-                ctx.beginPath();
-                ctx.roundRect(414, 234, 11, 44, 4);
-                ctx.fill();
-                ctx.restore();
-
-                window.__optimusIconPngDataUrl = canvas.toDataURL('image/png');
-                const modalImg = document.getElementById('modal-icon-preview');
-                if (modalImg) modalImg.src = window.__optimusIconPngDataUrl;
-            } catch (e) {
-                console.warn("Icon generation skipped:", e);
-            }
-        }
-
-        function openIconModal() {
-            if (!window.__optimusIconPngDataUrl) initHomeScreenAssets();
-            const modalImg = document.getElementById('modal-icon-preview');
-            if (modalImg) modalImg.src = window.__optimusIconPngDataUrl;
-            document.getElementById('icon-modal').classList.remove('hidden');
-            lucide.createIcons();
-        }
-
-        function closeIconModal() {
-            document.getElementById('icon-modal').classList.add('hidden');
-        }
-
-        function downloadIconPng() {
-            if (!window.__optimusIconPngDataUrl) initHomeScreenAssets();
-            const a = document.createElement('a');
-            a.href = window.__optimusIconPngDataUrl;
-            a.download = 'icon.png';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            showToast("Downloading icon.png!");
         }
 
         function updateQuickTemplateHighlight(activeIndex) {
@@ -2137,7 +1999,6 @@
             if ('serviceWorker' in navigator) {
                 navigator.serviceWorker.register('./sw.js').catch(() => {});
             }
-            initHomeScreenAssets();
             loadState();
             if (state.theme === 'light') {
                 document.documentElement.classList.remove('dark');
@@ -2159,4 +2020,3 @@
         });
     </script>
 </body>
-</html>
