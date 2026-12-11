@@ -14,10 +14,9 @@
     <meta name="application-name" content="Optimus">
     <meta name="theme-color" content="#070913">
     <meta name="description" content="Optimus: Science-backed 3-day full body strength & hypertrophy tracker capped at 60 minutes.">
-    <!-- Custom Double-Ring Geometric 'O' + Barbell Home Screen Emblem Icon (Self-Contained PNG) -->
-    <link id="favicon-link" rel="icon" type="image/png" sizes="512x512" href="">
-    <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="512x512" href="">
-    <link id="web-manifest-link" rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="512x512" href="./icon.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="./icon.png">
+    <link rel="manifest" href="./manifest.json">
 
     <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,7 +65,6 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        /* Smooth custom scrollbars & mobile safe-area handling */
         body {
             padding-top: env(safe-area-inset-top);
             padding-bottom: env(safe-area-inset-bottom);
@@ -171,18 +169,15 @@
 
             <!-- Right Utility Controls -->
             <div class="flex items-center gap-1.5 sm:gap-2">
-                <!-- Unit Toggle -->
                 <button onclick="toggleUnit()" id="unit-toggle" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-purple-500/25 hover:bg-slate-200 dark:hover:bg-purple-500/20 text-xs font-mono font-bold tracking-wider dark:text-purple-300 transition">
                     KG
                 </button>
 
-                <!-- Theme Toggle -->
                 <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-cyan-500/20 hover:bg-slate-200 dark:hover:bg-cyan-500/15 text-slate-600 dark:text-cyan-300 transition" title="Toggle Theme">
                     <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
                     <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
                 </button>
 
-                <!-- Export JSON -->
                 <button onclick="exportData()" class="p-2 rounded-xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-cyan-500/20 hover:bg-slate-200 dark:hover:bg-cyan-500/15 text-slate-600 dark:text-cyan-300 transition hidden sm:flex" title="Export Workout Data">
                     <i data-lucide="download" class="w-4 h-4"></i>
                 </button>
@@ -213,11 +208,8 @@
     <!-- Main Content Container -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-32 md:pb-16">
 
-        <!-- ========================================================= -->
-        <!-- TAB 1: WORKOUT LOGGER (3-DAY FULL BODY ≤60 MIN)            -->
-        <!-- ========================================================= -->
+        <!-- TAB 1: WORKOUT LOGGER -->
         <section id="tab-logger" class="space-y-5">
-            <!-- Simple 3-Day Template Quick Selector -->
             <div class="bg-white dark:bg-[#0d1122] p-4 rounded-3xl border border-slate-200 dark:border-cyan-500/20 shadow-sm cyber-glow-cyan">
                 <div class="flex items-center justify-between mb-3">
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-cyan-300/80 flex items-center gap-1.5">
@@ -257,7 +249,6 @@
 
             <!-- Active Session Workspace -->
             <div id="active-session-wrapper" class="space-y-5">
-                <!-- Full-Screen Sticky Top Bar -->
                 <div id="fullscreen-day-bar" class="hidden sticky top-0 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 pt-1 pb-2.5 bg-white dark:bg-[#070913] border-b border-slate-200 dark:border-cyan-500/20 shadow-md">
                     <div class="grid grid-cols-3 gap-2 sm:gap-3 items-center max-w-4xl mx-auto">
                         <button onclick="exitFullScreenToDashboard()" class="w-full h-11 px-2.5 rounded-xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-cyan-500/25 hover:bg-slate-200 dark:hover:bg-cyan-500/15 text-xs sm:text-sm font-bold text-slate-800 dark:text-cyan-200 flex items-center justify-center gap-1.5 text-center transition">
@@ -344,9 +335,7 @@
             </div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- TAB 2: ANALYTICS DASHBOARD                                -->
-        <!-- ========================================================= -->
+        <!-- TAB 2: ANALYTICS DASHBOARD -->
         <section id="tab-dashboard" class="hidden space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
@@ -458,9 +447,7 @@
             </div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- TAB 3: WORKOUT HISTORY & APP ICON EXPORT                  -->
-        <!-- ========================================================= -->
+        <!-- TAB 3: WORKOUT HISTORY & APP ICON EXPORT -->
         <section id="tab-history" class="hidden space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
@@ -480,9 +467,7 @@
             <div id="history-list" class="space-y-4"></div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- TAB 4: STRENGTH CALCULATORS (1RM & PLATE LOADER)          -->
-        <!-- ========================================================= -->
+        <!-- TAB 4: STRENGTH CALCULATORS -->
         <section id="tab-tools" class="hidden space-y-6">
             <div>
                 <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight cyber-text-gradient">Strength Calculators</h1>
@@ -624,7 +609,7 @@
             <div class="flex flex-col items-center py-2">
                 <img id="modal-icon-preview" alt="Optimus 512px PNG Icon" class="w-36 h-36 rounded-3xl shadow-xl shadow-cyan-500/30 border border-cyan-400/40">
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed">
-                    Tap <strong>Download icon.png</strong> below—or <strong>press &amp; hold</strong> the glowing image above and select <strong>Save image</strong> to save it directly to your S24 gallery/downloads!
+                    Tap <strong>Download icon.png</strong> below—or <strong>press &amp; hold</strong> the glowing image above and select <strong>Save image</strong> to save it to your S24!
                 </p>
             </div>
             <button onclick="downloadIconPng()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold text-sm shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2">
@@ -639,13 +624,8 @@
         <span id="toast-msg">Notification</span>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- APPLICATION LOGIC & DATA                                  -->
-    <!-- ========================================================= -->
     <script>
-        // --- 1. HOME-GYM EXERCISE LIBRARY ---
         const EXERCISE_LIBRARY = [
-            // LEGS
             { name: "Barbell Back Squat", muscle: "Legs", equipment: "Barbell + Squat Rack" },
             { name: "Barbell Front Squat", muscle: "Legs", equipment: "Barbell + Squat Rack" },
             { name: "Barbell Box Squat", muscle: "Legs", equipment: "Barbell + Squat Rack" },
@@ -660,7 +640,6 @@
             { name: "Dumbbell Romanian Deadlift", muscle: "Legs", equipment: "Dumbbells" },
             { name: "Low Cable Pull-Through", muscle: "Legs", equipment: "Low Cable Pulley" },
 
-            // CHEST
             { name: "Barbell Bench Press", muscle: "Chest", equipment: "Barbell + Squat Rack" },
             { name: "Incline Barbell Bench Press", muscle: "Chest", equipment: "Barbell + Squat Rack" },
             { name: "Pause Barbell Bench Press", muscle: "Chest", equipment: "Barbell + Squat Rack" },
@@ -674,7 +653,6 @@
             { name: "Single-Arm High Cable Fly", muscle: "Chest", equipment: "High Cable Pulley" },
             { name: "Single-Arm Low-to-High Cable Fly", muscle: "Chest", equipment: "Low Cable Pulley" },
 
-            // BACK
             { name: "Barbell Bent-Over Row", muscle: "Back", equipment: "Barbell" },
             { name: "Barbell Pendlay Row", muscle: "Back", equipment: "Barbell" },
             { name: "Barbell Rack Pull", muscle: "Back", equipment: "Barbell + Squat Rack" },
@@ -690,7 +668,6 @@
             { name: "Single-Arm Low Cable Row", muscle: "Back", equipment: "Low Cable Pulley" },
             { name: "Dip Bar Inverted Row", muscle: "Back", equipment: "Dip Bars" },
 
-            // SHOULDERS
             { name: "Overhead Barbell Press", muscle: "Shoulders", equipment: "Barbell + Squat Rack" },
             { name: "Push Press", muscle: "Shoulders", equipment: "Barbell + Squat Rack" },
             { name: "Barbell Upright Row", muscle: "Shoulders", equipment: "Barbell" },
@@ -703,7 +680,6 @@
             { name: "High Cable Face Pulls", muscle: "Shoulders", equipment: "High Cable Pulley" },
             { name: "Single-Arm High Cable Rear Delt Fly", muscle: "Shoulders", equipment: "High Cable Pulley" },
 
-            // ARMS
             { name: "Barbell Bicep Curl", muscle: "Arms", equipment: "Barbell" },
             { name: "Barbell Skullcrushers", muscle: "Arms", equipment: "Barbell" },
             { name: "Close-Grip Barbell Bench Press", muscle: "Arms", equipment: "Barbell + Squat Rack" },
@@ -719,7 +695,6 @@
             { name: "Low Cable Bicep Curl", muscle: "Arms", equipment: "Low Cable Pulley" },
             { name: "Low Cable Bayesian Curl", muscle: "Arms", equipment: "Low Cable Pulley" },
 
-            // CORE
             { name: "Dip Bar Hanging Knee/Leg Raise", muscle: "Core", equipment: "Dip Bars" },
             { name: "Dip Bar L-Sit Hold", muscle: "Core", equipment: "Dip Bars" },
             { name: "High Cable Kneeling Crunch", muscle: "Core", equipment: "High Cable Pulley" },
@@ -728,7 +703,6 @@
             { name: "Dumbbell Weighted Side Bend", muscle: "Core", equipment: "Dumbbells" }
         ];
 
-        // --- 2. 3-DAY FULL BODY HYPERTROPHY TEMPLATES (≤60 MIN) ---
         const WORKOUT_TEMPLATES = [
             {
                 name: "Day 1: Full Body A (Quad & Horizontal)",
@@ -942,7 +916,6 @@
             }
         ];
 
-        // --- 3. STATE MANAGEMENT ---
         let state = {
             unit: 'kg',
             theme: 'dark',
@@ -961,11 +934,6 @@
 
         let focusDndActive = false;
         let wakeLockSentinel = null;
-
-        // --- 4. INITIALIZATION & CLEAN SLATE DATA ---
-        function generateDefaultHistory() {
-            return [];
-        }
 
         function getSuggestedDayIndex() {
             if (!state.history || state.history.length === 0) return 0;
@@ -1014,7 +982,6 @@
             }
         }
 
-        // --- 5. FORMATTING & CONVERSION HELPERS ---
         function formatWeight(kgVal) {
             if (state.unit === 'kg') return Math.round(kgVal * 10) / 10;
             return Math.round(kgVal * 2.20462 * 10) / 10;
@@ -1039,7 +1006,6 @@
             }, 2800);
         }
 
-        // --- 6. NAVIGATION, THEME & 512PX PNG ICON GENERATOR ---
         function switchTab(tabName) {
             ['dashboard', 'logger', 'history', 'tools'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.add('hidden');
@@ -1111,7 +1077,6 @@
                 canvas.height = 512;
                 const ctx = canvas.getContext('2d');
 
-                // Deep obsidian-navy radial background
                 const bgGrad = ctx.createRadialGradient(256, 230, 30, 256, 256, 360);
                 bgGrad.addColorStop(0, '#132044');
                 bgGrad.addColorStop(0.65, '#090e1f');
@@ -1119,13 +1084,11 @@
                 ctx.fillStyle = bgGrad;
                 ctx.fillRect(0, 0, 512, 512);
 
-                // Neon cyan-to-violet gradient
                 const neonGrad = ctx.createLinearGradient(80, 80, 432, 432);
                 neonGrad.addColorStop(0, '#00f0ff');
                 neonGrad.addColorStop(0.5, '#6366f1');
                 neonGrad.addColorStop(1, '#a855f7');
 
-                // Outer glowing double halo rings
                 ctx.save();
                 ctx.shadowColor = '#00f0ff';
                 ctx.shadowBlur = 24;
@@ -1143,7 +1106,6 @@
                 ctx.stroke();
                 ctx.restore();
 
-                // Center pill-shaped 'O' emblem
                 ctx.save();
                 ctx.shadowColor = '#00f0ff';
                 ctx.shadowBlur = 18;
@@ -1154,14 +1116,12 @@
                 ctx.stroke();
                 ctx.restore();
 
-                // Barbell shafts
                 ctx.fillStyle = neonGrad;
                 ctx.beginPath();
                 ctx.roundRect(144, 246, 62, 20, 8);
                 ctx.roundRect(306, 246, 62, 20, 8);
                 ctx.fill();
 
-                // Triple Olympic plates on each side
                 ctx.save();
                 ctx.shadowColor = '#00f0ff';
                 ctx.shadowBlur = 12;
@@ -1196,16 +1156,9 @@
                 ctx.fill();
                 ctx.restore();
 
-                const pngDataUrl = canvas.toDataURL('image/png');
-                window.__optimusIconPngDataUrl = pngDataUrl;
-
+                window.__optimusIconPngDataUrl = canvas.toDataURL('image/png');
                 const modalImg = document.getElementById('modal-icon-preview');
-                if (modalImg) modalImg.src = pngDataUrl;
-
-                const faviconEl = document.getElementById('favicon-link');
-                const appleIcon = document.getElementById('apple-touch-icon-link');
-                if (faviconEl) faviconEl.href = pngDataUrl;
-                if (appleIcon) appleIcon.href = pngDataUrl;
+                if (modalImg) modalImg.src = window.__optimusIconPngDataUrl;
             } catch (e) {
                 console.warn("Icon generation skipped:", e);
             }
@@ -1231,10 +1184,9 @@
             document.body.appendChild(a);
             a.click();
             a.remove();
-            showToast("Downloading icon.png (or press & hold the image to save)!");
+            showToast("Downloading icon.png!");
         }
 
-        // --- 7. WORKOUT LOGGER & 3-DAY TEMPLATE SELECTOR ---
         function updateQuickTemplateHighlight(activeIndex) {
             const nextIdx = getSuggestedDayIndex();
             const badge = document.getElementById('next-up-badge');
@@ -1415,7 +1367,6 @@
                         </button>
                     </div>
 
-                    <!-- Set Table Header -->
                     <div class="grid grid-cols-10 gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2 pb-2">
                         <div class="col-span-2">Set</div>
                         <div class="col-span-3 text-center">Weight (${state.unit})</div>
@@ -1423,7 +1374,6 @@
                         <div class="col-span-2 text-center">Done</div>
                     </div>
 
-                    <!-- Sets Rows -->
                     <div class="space-y-2">
                         ${ex.sets.map((set, setIndex) => {
                             const isLastSetWithPartials = setIndex === ex.sets.length - 1 && ex.technique && ex.technique.toLowerCase().includes('partials');
@@ -1580,7 +1530,6 @@
             switchTab('dashboard');
         }
 
-        // --- 8. 60-MIN SESSION CAP CLOCK ---
         function toggleSessionClock() {
             const btn = document.getElementById('session-clock-btn');
             if (sessionClockRunning) {
@@ -1617,7 +1566,6 @@
             }
         }
 
-        // --- 9. EXERCISE LIBRARY MODAL ---
         function openExerciseModal() {
             document.getElementById('exercise-modal').classList.remove('hidden');
             filterExercises();
@@ -1689,7 +1637,6 @@
             nameInput.value = '';
         }
 
-        // --- 10. REST TIMER WITH TONE.JS AUDIO ---
         function showRestTimer() {
             const bar = document.getElementById('rest-timer-bar');
             if (bar) bar.classList.remove('hidden');
@@ -1757,7 +1704,6 @@
             }
         }
 
-        // --- 11. DASHBOARD ANALYTICS & D3 CHARTS ---
         function renderDashboard() {
             let totalVolumeKg = 0;
             let totalDuration = 0;
@@ -2029,7 +1975,6 @@
             `).join('');
         }
 
-        // --- 12. HISTORY TAB RENDERING ---
         function renderHistory() {
             const list = document.getElementById('history-list');
             if (!list) return;
@@ -2103,7 +2048,6 @@
             showToast(`Loaded "${session.title}"`);
         }
 
-        // --- 13. CALCULATORS (1RM & BARBELL PLATES) ---
         function calculate1RM() {
             const w = parseFloat(document.getElementById('calc-weight').value) || 0;
             const r = parseInt(document.getElementById('calc-reps').value) || 1;
@@ -2190,8 +2134,10 @@
             showToast("Exported Optimus workout log JSON");
         }
 
-        // --- BOOTSTRAP APP ---
         window.addEventListener('DOMContentLoaded', () => {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            }
             initHomeScreenAssets();
             loadState();
             if (state.theme === 'light') {
