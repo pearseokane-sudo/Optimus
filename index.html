@@ -14,10 +14,10 @@
     <meta name="application-name" content="Optimus">
     <meta name="theme-color" content="#070913">
     <meta name="description" content="Optimus: Science-backed 3-day full body strength & hypertrophy tracker capped at 60 minutes.">
-    <!-- Custom Double-Ring Geometric 'O' + Barbell Home Screen Emblem Icon (Hosted File Path for Samsung S24) -->
-    <link id="favicon-link" rel="icon" type="image/svg+xml" href="./icon.svg">
-    <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="512x512" href="./icon.svg">
-    <link id="web-manifest-link" rel="manifest" href='data:application/manifest+json,%7B%22name%22%3A%22OPTIMUS%22%2C%22short_name%22%3A%22Optimus%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23070913%22%2C%22theme_color%22%3A%22%23070913%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22.%2Ficon.svg%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D'>
+    <!-- Custom Double-Ring Geometric 'O' + Barbell Home Screen Emblem Icon (Self-Contained PNG) -->
+    <link id="favicon-link" rel="icon" type="image/png" sizes="512x512" href="">
+    <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="512x512" href="">
+    <link id="web-manifest-link" rel="manifest" href="./manifest.json">
 
     <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,7 +120,7 @@
     <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-[#070913]/85 border-b border-slate-200 dark:border-cyan-500/15">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-            <!-- Brand Logo (Option 1: Dark Cyberpunk Cyan-to-Violet Branding) -->
+            <!-- Brand Logo -->
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-purple-600 p-[1.5px] shadow-lg shadow-cyan-500/25 shrink-0">
                     <div class="w-full h-full rounded-[10.5px] bg-[#0a0f1f] flex items-center justify-center text-cyan-300">
@@ -217,7 +217,7 @@
         <!-- TAB 1: WORKOUT LOGGER (3-DAY FULL BODY ≤60 MIN)            -->
         <!-- ========================================================= -->
         <section id="tab-logger" class="space-y-5">
-            <!-- Simple 3-Day Template Quick Selector (Option 1 Cyberpunk Pills) -->
+            <!-- Simple 3-Day Template Quick Selector -->
             <div class="bg-white dark:bg-[#0d1122] p-4 rounded-3xl border border-slate-200 dark:border-cyan-500/20 shadow-sm cyber-glow-cyan">
                 <div class="flex items-center justify-between mb-3">
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-cyan-300/80 flex items-center gap-1.5">
@@ -255,9 +255,9 @@
                 </div>
             </div>
 
-            <!-- Active Session Workspace (Expands Full Screen when a Day is selected) -->
+            <!-- Active Session Workspace -->
             <div id="active-session-wrapper" class="space-y-5">
-                <!-- Full-Screen Sticky Top Bar (Visible in Full-Screen Day Mode) -->
+                <!-- Full-Screen Sticky Top Bar -->
                 <div id="fullscreen-day-bar" class="hidden sticky top-0 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 pt-1 pb-2.5 bg-white dark:bg-[#070913] border-b border-slate-200 dark:border-cyan-500/20 shadow-md">
                     <div class="grid grid-cols-3 gap-2 sm:gap-3 items-center max-w-4xl mx-auto">
                         <button onclick="exitFullScreenToDashboard()" class="w-full h-11 px-2.5 rounded-xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-cyan-500/25 hover:bg-slate-200 dark:hover:bg-cyan-500/15 text-xs sm:text-sm font-bold text-slate-800 dark:text-cyan-200 flex items-center justify-center gap-1.5 text-center transition">
@@ -302,7 +302,7 @@
                         </div>
                     </div>
 
-                    <!-- Live Session Telemetry Bar (Option 1 Cyberpunk Rings & Readouts) -->
+                    <!-- Live Session Telemetry Bar -->
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-cyan-500/15">
                         <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-[#131933]/70 border border-transparent dark:border-cyan-500/15">
                             <span class="text-[11px] uppercase tracking-wider text-slate-400">60-Min Cap Clock</span>
@@ -348,7 +348,6 @@
         <!-- TAB 2: ANALYTICS DASHBOARD                                -->
         <!-- ========================================================= -->
         <section id="tab-dashboard" class="hidden space-y-6">
-            <!-- Header Row -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight cyber-text-gradient">Optimus Telemetry</h1>
@@ -361,7 +360,7 @@
                 </div>
             </div>
 
-            <!-- KPI Summary Cards (Option 1 Cyan/Purple/Fuchsia Cyberpunk Accents) -->
+            <!-- KPI Summary Cards -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-white dark:bg-[#0d1122] p-5 rounded-3xl border border-slate-200 dark:border-cyan-500/25 shadow-sm cyber-glow-cyan">
                     <div class="flex items-center justify-between mb-3">
@@ -384,7 +383,7 @@
                         </div>
                     </div>
                     <div class="text-2xl sm:text-3xl font-extrabold font-mono dark:text-purple-300" id="kpi-workouts">0</div>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" id="kpi-avg-duration">Avg duration: 54 min</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" id="kpi-avg-duration">Ready for Day 1</p>
                 </div>
 
                 <div class="bg-white dark:bg-[#0d1122] p-5 rounded-3xl border border-slate-200 dark:border-fuchsia-500/25 shadow-sm">
@@ -395,7 +394,7 @@
                         </div>
                     </div>
                     <div class="text-2xl sm:text-3xl font-extrabold font-mono dark:text-fuchsia-300" id="kpi-1rm">0 <span class="text-sm font-normal text-slate-400 unit-label">kg</span></div>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate" id="kpi-1rm-lift">Barbell Back Squat</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate" id="kpi-1rm-lift">No sessions logged yet</p>
                 </div>
 
                 <div class="bg-white dark:bg-[#0d1122] p-5 rounded-3xl border border-slate-200 dark:border-indigo-500/25 shadow-sm">
@@ -412,7 +411,6 @@
 
             <!-- Charts Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Main Trend Chart (D3.js) -->
                 <div class="lg:col-span-2 bg-white dark:bg-[#0d1122] p-6 rounded-3xl border border-slate-200 dark:border-cyan-500/20 shadow-sm flex flex-col">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                         <div>
@@ -431,7 +429,6 @@
                     <div id="volume-chart-container" class="w-full h-64 sm:h-72 relative"></div>
                 </div>
 
-                <!-- Muscle Distribution Donut Chart (D3.js) -->
                 <div class="bg-white dark:bg-[#0d1122] p-6 rounded-3xl border border-slate-200 dark:border-purple-500/20 shadow-sm flex flex-col">
                     <h2 class="font-bold text-lg mb-1">Muscle Split</h2>
                     <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Working sets distribution across muscle groups</p>
@@ -442,7 +439,6 @@
 
             <!-- Personal Records & Recent Activity -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- PR Leaderboard -->
                 <div class="bg-white dark:bg-[#0d1122] p-6 rounded-3xl border border-slate-200 dark:border-cyan-500/20 shadow-sm">
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="font-bold text-lg flex items-center gap-2">
@@ -452,7 +448,6 @@
                     <div id="pr-list" class="space-y-3"></div>
                 </div>
 
-                <!-- Recent Sessions Mini-Feed -->
                 <div class="bg-white dark:bg-[#0d1122] p-6 rounded-3xl border border-slate-200 dark:border-purple-500/20 shadow-sm">
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="font-bold text-lg">Recent Full Body Sessions</h2>
@@ -464,17 +459,22 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- TAB 3: WORKOUT HISTORY                                    -->
+        <!-- TAB 3: WORKOUT HISTORY & APP ICON EXPORT                  -->
         <!-- ========================================================= -->
         <section id="tab-history" class="hidden space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight cyber-text-gradient">Training Log History</h1>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Review past sessions, inspect sets, or repeat a day's template.</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Review past sessions, export your Home Screen icon, or reset logs.</p>
                 </div>
-                <button onclick="clearAllLogsAndPBs()" class="px-3.5 py-2 rounded-xl bg-rose-500/10 border border-rose-500/25 hover:bg-rose-500/20 text-xs font-semibold text-rose-600 dark:text-rose-400 transition self-start">
-                    Clear All Logs & PBs
-                </button>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openIconModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-xs font-bold shadow-md shadow-cyan-500/20 flex items-center gap-1.5 transition">
+                        <i data-lucide="image" class="w-3.5 h-3.5"></i> Get icon.png (512px)
+                    </button>
+                    <button onclick="clearAllLogsAndPBs()" class="px-3.5 py-2 rounded-xl bg-rose-500/10 border border-rose-500/25 hover:bg-rose-500/20 text-xs font-semibold text-rose-600 dark:text-rose-400 transition">
+                        Clear All Logs & PBs
+                    </button>
+                </div>
             </div>
 
             <div id="history-list" class="space-y-4"></div>
@@ -521,7 +521,6 @@
                         <i data-lucide="trophy" class="w-10 h-10 opacity-40"></i>
                     </div>
 
-                    <!-- Percentage Breakdown Table -->
                     <div id="calc-percentages" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2"></div>
                 </div>
 
@@ -542,7 +541,6 @@
                         <input type="number" id="plate-target" value="140" step="2.5" oninput="calculatePlates()" class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-purple-500/20 font-mono font-bold text-lg focus:outline-none focus:ring-2 focus:ring-purple-400">
                     </div>
 
-                    <!-- Visual Barbell Graphic -->
                     <div class="p-6 rounded-2xl bg-slate-100 dark:bg-[#131933]/80 border border-transparent dark:border-purple-500/15 flex flex-col items-center justify-center min-h-[150px]">
                         <div id="barbell-visual" class="flex items-center justify-center h-28 w-full overflow-x-auto"></div>
                         <p id="plate-text-summary" class="text-xs font-mono font-semibold text-slate-600 dark:text-cyan-300 mt-4 text-center"></p>
@@ -553,7 +551,7 @@
 
     </main>
 
-    <!-- Floating Rest Timer Pill (Hidden by default; shown automatically when a set is ticked complete) -->
+    <!-- Floating Rest Timer Pill -->
     <div id="rest-timer-bar" class="hidden fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto md:w-[26rem] z-[60] bg-[#0a0f1f]/95 text-white backdrop-blur-xl border border-cyan-400/50 p-3.5 rounded-2xl shadow-2xl shadow-cyan-500/20 flex items-center justify-between transition-all">
         <div class="flex items-center gap-3">
             <button onclick="startStopTimer()" id="timer-play-btn" class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 flex items-center justify-center transition shrink-0">
@@ -574,7 +572,7 @@
         </div>
     </div>
 
-    <!-- Modal: Add Exercise (Home Gym Equipment Only) -->
+    <!-- Modal: Add Exercise -->
     <div id="exercise-modal" class="hidden fixed inset-0 z-[70] bg-[#070913]/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white dark:bg-[#0d1122] border border-slate-200 dark:border-cyan-500/30 rounded-3xl w-full max-w-lg max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
             <div class="p-5 border-b border-slate-200 dark:border-cyan-500/15 flex items-center justify-between">
@@ -614,83 +612,24 @@
         </div>
     </div>
 
-    <!-- Modal: Add / Install Optimus App -->
-    <div id="install-modal" class="hidden fixed inset-0 z-50 bg-[#070913]/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-[#0d1122] border border-slate-200 dark:border-cyan-500/30 rounded-3xl w-full max-w-md max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div class="p-5 border-b border-slate-200 dark:border-cyan-500/15 flex items-center justify-between shrink-0">
-                <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-purple-600 p-[1.5px] shadow-md">
-                        <div class="w-full h-full rounded-[14.5px] bg-[#0a0f1f] flex items-center justify-center text-cyan-300">
-                            <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="32" cy="32" r="19" stroke="#00f0ff" stroke-width="5.5"/>
-                                <rect x="8" y="30" width="48" height="4.5" rx="2.25" fill="#a855f7"/>
-                                <rect x="12" y="23" width="4.5" height="18.5" rx="1.5" fill="#ffffff"/>
-                                <rect x="47.5" y="23" width="4.5" height="18.5" rx="1.5" fill="#ffffff"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div>
-                        <h3 class="font-extrabold text-lg">Install Optimus App</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Offline PWA & Samsung S24 Setup</p>
-                    </div>
-                </div>
-                <button onclick="closeInstallModal()" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#131933]">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+    <!-- Modal: Save 512px PNG Home Screen Icon -->
+    <div id="icon-modal" class="hidden fixed inset-0 z-[75] bg-[#070913]/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#0d1122] border border-slate-200 dark:border-cyan-500/30 rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-4 text-center">
+            <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-base">Optimus 512px App Icon</h3>
+                <button onclick="closeIconModal()" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#131933]">
+                    <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-
-            <div class="p-5 space-y-4 text-sm overflow-y-auto">
-                <!-- Live Home Screen App Icon & Direct Actions -->
-                <div class="p-3.5 rounded-2xl bg-[#070913] border border-cyan-500/25 space-y-3">
-                    <div class="flex items-center gap-3.5">
-                        <div class="flex flex-col items-center shrink-0">
-                            <img id="homescreen-icon-preview" alt="Optimus App Icon" class="w-14 h-14 rounded-[14px] shadow-lg shadow-cyan-500/30 border border-cyan-400/40">
-                            <span class="text-[10px] font-semibold text-slate-300 mt-1">Optimus</span>
-                        </div>
-                        <div>
-                            <div class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
-                                <span id="sw-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                                <span id="sw-status-text">Offline PWA Ready</span>
-                            </div>
-                            <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Includes 512px PNG icon, offline cache & long-press shortcuts for <strong>Day 1, Day 2 & Day 3</strong>.</p>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2">
-                        <button onclick="copyAppCode()" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:opacity-95 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-md shadow-cyan-500/20 transition">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Full Code
-                        </button>
-                        <button onclick="downloadAppHtml()" class="py-2.5 px-3 rounded-xl bg-[#131933] hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-                            <i data-lucide="file-down" class="w-3.5 h-3.5"></i> Save .HTML
-                        </button>
-                    </div>
-                </div>
-
-                <button id="native-install-btn" onclick="triggerNativeInstall()" class="hidden w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-extrabold shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2 transition">
-                    <i data-lucide="download" class="w-4 h-4"></i> Install Optimus App Now
-                </button>
-
-                <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-cyan-500/25 space-y-2">
-                    <div class="font-bold text-xs uppercase tracking-wider text-cyan-600 dark:text-cyan-400 flex items-center gap-1.5">
-                        <i data-lucide="zap" class="w-4 h-4"></i> Fast 30-Second S24 App Install
-                    </div>
-                    <ol class="list-decimal list-inside text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
-                        <li>Tap <strong>Copy Full Code</strong> above.</li>
-                        <li>Open <strong>Chrome</strong> → go to <strong>tiiny.host</strong> (or GitHub Pages) → tap <strong>Paste HTML</strong> & paste your code to get an instant <code class="font-mono text-cyan-400">https://</code> link.</li>
-                        <li>Open that link in <strong>Chrome</strong> on your S24 and tap <strong>Install Now</strong> (or <strong>⋮ → Install app</strong>).</li>
-                        <li>It installs onto your S24 App Drawer & Home Screen as a full-screen offline app!</li>
-                    </ol>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-purple-500/20 space-y-1.5">
-                    <div class="font-bold text-xs uppercase tracking-wider text-purple-600 dark:text-purple-400 flex items-center gap-1.5">
-                        <i data-lucide="package" class="w-4 h-4"></i> Want a Standalone Android .APK?
-                    </div>
-                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                        Once hosted on your <code class="font-mono text-purple-300">https://</code> link, paste that URL into <strong>pwabuilder.com</strong> to generate a signed Android <strong>.APK</strong> package you can install directly on any Android phone.
-                    </p>
-                </div>
+            <div class="flex flex-col items-center py-2">
+                <img id="modal-icon-preview" alt="Optimus 512px PNG Icon" class="w-36 h-36 rounded-3xl shadow-xl shadow-cyan-500/30 border border-cyan-400/40">
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed">
+                    Tap <strong>Download icon.png</strong> below—or <strong>press &amp; hold</strong> the glowing image above and select <strong>Save image</strong> to save it directly to your S24 gallery/downloads!
+                </p>
             </div>
+            <button onclick="downloadIconPng()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold text-sm shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2">
+                <i data-lucide="download" class="w-4 h-4"></i> Download icon.png
+            </button>
         </div>
     </div>
 
@@ -704,10 +643,9 @@
     <!-- APPLICATION LOGIC & DATA                                  -->
     <!-- ========================================================= -->
     <script>
-        // --- 1. EXPANDED HOME-GYM EXERCISE LIBRARY ---
-        // Equipment: Barbell, Squat Rack, Dumbbells, Dip Bars, Single High/Low Cable Pulley
+        // --- 1. HOME-GYM EXERCISE LIBRARY ---
         const EXERCISE_LIBRARY = [
-            // LEGS (13)
+            // LEGS
             { name: "Barbell Back Squat", muscle: "Legs", equipment: "Barbell + Squat Rack" },
             { name: "Barbell Front Squat", muscle: "Legs", equipment: "Barbell + Squat Rack" },
             { name: "Barbell Box Squat", muscle: "Legs", equipment: "Barbell + Squat Rack" },
@@ -722,7 +660,7 @@
             { name: "Dumbbell Romanian Deadlift", muscle: "Legs", equipment: "Dumbbells" },
             { name: "Low Cable Pull-Through", muscle: "Legs", equipment: "Low Cable Pulley" },
 
-            // CHEST (12)
+            // CHEST
             { name: "Barbell Bench Press", muscle: "Chest", equipment: "Barbell + Squat Rack" },
             { name: "Incline Barbell Bench Press", muscle: "Chest", equipment: "Barbell + Squat Rack" },
             { name: "Pause Barbell Bench Press", muscle: "Chest", equipment: "Barbell + Squat Rack" },
@@ -736,7 +674,7 @@
             { name: "Single-Arm High Cable Fly", muscle: "Chest", equipment: "High Cable Pulley" },
             { name: "Single-Arm Low-to-High Cable Fly", muscle: "Chest", equipment: "Low Cable Pulley" },
 
-            // BACK (14)
+            // BACK
             { name: "Barbell Bent-Over Row", muscle: "Back", equipment: "Barbell" },
             { name: "Barbell Pendlay Row", muscle: "Back", equipment: "Barbell" },
             { name: "Barbell Rack Pull", muscle: "Back", equipment: "Barbell + Squat Rack" },
@@ -752,7 +690,7 @@
             { name: "Single-Arm Low Cable Row", muscle: "Back", equipment: "Low Cable Pulley" },
             { name: "Dip Bar Inverted Row", muscle: "Back", equipment: "Dip Bars" },
 
-            // SHOULDERS (11)
+            // SHOULDERS
             { name: "Overhead Barbell Press", muscle: "Shoulders", equipment: "Barbell + Squat Rack" },
             { name: "Push Press", muscle: "Shoulders", equipment: "Barbell + Squat Rack" },
             { name: "Barbell Upright Row", muscle: "Shoulders", equipment: "Barbell" },
@@ -765,7 +703,7 @@
             { name: "High Cable Face Pulls", muscle: "Shoulders", equipment: "High Cable Pulley" },
             { name: "Single-Arm High Cable Rear Delt Fly", muscle: "Shoulders", equipment: "High Cable Pulley" },
 
-            // ARMS (14)
+            // ARMS
             { name: "Barbell Bicep Curl", muscle: "Arms", equipment: "Barbell" },
             { name: "Barbell Skullcrushers", muscle: "Arms", equipment: "Barbell" },
             { name: "Close-Grip Barbell Bench Press", muscle: "Arms", equipment: "Barbell + Squat Rack" },
@@ -781,7 +719,7 @@
             { name: "Low Cable Bicep Curl", muscle: "Arms", equipment: "Low Cable Pulley" },
             { name: "Low Cable Bayesian Curl", muscle: "Arms", equipment: "Low Cable Pulley" },
 
-            // CORE (6)
+            // CORE
             { name: "Dip Bar Hanging Knee/Leg Raise", muscle: "Core", equipment: "Dip Bars" },
             { name: "Dip Bar L-Sit Hold", muscle: "Core", equipment: "Dip Bars" },
             { name: "High Cable Kneeling Crunch", muscle: "Core", equipment: "High Cable Pulley" },
@@ -790,7 +728,7 @@
             { name: "Dumbbell Weighted Side Bend", muscle: "Core", equipment: "Dumbbells" }
         ];
 
-        // --- 2. PEER-REVIEWED 3-DAY FULL BODY HYPERTROPHY TEMPLATES (≤60 MIN) ---
+        // --- 2. 3-DAY FULL BODY HYPERTROPHY TEMPLATES (≤60 MIN) ---
         const WORKOUT_TEMPLATES = [
             {
                 name: "Day 1: Full Body A (Quad & Horizontal)",
@@ -1013,9 +951,6 @@
             muscleFilter: 'All'
         };
 
-        let deferredInstallPrompt = null;
-
-        // Timer States
         let timerInterval = null;
         let timerSeconds = 90;
         let timerRunning = false;
@@ -1042,7 +977,6 @@
 
         function loadState() {
             try {
-                // Fresh v2 storage key so old pre-populated demo weights & PBs are wiped clean
                 const saved = localStorage.getItem('optimus_tracker_v2');
                 if (saved) {
                     const parsed = JSON.parse(saved);
@@ -1052,7 +986,6 @@
                     state.history = [];
                 }
 
-                // Auto-load next scheduled day in the 3-day rotation if no active session is saved
                 if (!state.activeWorkout || state.activeWorkout.length === 0) {
                     const nextIdx = getSuggestedDayIndex();
                     applyTemplate(nextIdx, true);
@@ -1106,7 +1039,7 @@
             }, 2800);
         }
 
-        // --- 6. NAVIGATION, THEME & PWA INSTALL ---
+        // --- 6. NAVIGATION, THEME & 512PX PNG ICON GENERATOR ---
         function switchTab(tabName) {
             ['dashboard', 'logger', 'history', 'tools'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.add('hidden');
@@ -1115,7 +1048,7 @@
                 if (deskBtn) deskBtn.classList.add('text-slate-600', 'dark:text-slate-300');
 
                 const mobBtn = document.getElementById(`m-nav-${t}`);
-                if (mobBtn) mobBtn.classList.remove('text-brand-600', 'dark:text-brand-400');
+                if (mobBtn) mobBtn.classList.remove('text-cyan-600', 'dark:text-cyan-400');
                 if (mobBtn) mobBtn.classList.add('text-slate-500', 'dark:text-slate-400');
             });
 
@@ -1128,7 +1061,7 @@
             }
             const activeMob = document.getElementById(`m-nav-${tabName}`);
             if (activeMob) {
-                activeMob.classList.add('text-brand-600', 'dark:text-brand-400');
+                activeMob.classList.add('text-cyan-600', 'dark:text-cyan-400');
                 activeMob.classList.remove('text-slate-500', 'dark:text-slate-400');
             }
 
@@ -1171,100 +1104,8 @@
             showToast(`Switched units to ${state.unit.toUpperCase()}`);
         }
 
-        function handleInstallClick() {
-            if (deferredInstallPrompt) {
-                triggerNativeInstall();
-            } else {
-                openInstallModal();
-            }
-        }
-
-        function openInstallModal() {
-            document.getElementById('install-modal').classList.remove('hidden');
-            lucide.createIcons();
-        }
-
-        function closeInstallModal() {
-            document.getElementById('install-modal').classList.add('hidden');
-        }
-
-        async function copyAppCode() {
-            try {
-                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-                await navigator.clipboard.writeText(htmlContent);
-                showToast("Copied full Optimus app code to clipboard!");
-            } catch (e) {
-                // Fallback textarea copy for restricted webviews
-                const ta = document.createElement('textarea');
-                ta.value = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                ta.remove();
-                showToast("Copied full Optimus app code!");
-            }
-        }
-
-        function downloadAppHtml() {
-            try {
-                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-                const blob = new Blob([htmlContent], { type: 'text/html' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'optimus.html';
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                URL.revokeObjectURL(url);
-                showToast("Saved optimus.html");
-            } catch (e) {
-                showToast("Use 'Copy Full Code' if preview blocks downloads");
-            }
-        }
-
-        function registerOfflineServiceWorker() {
-            try {
-                if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-                    const swCode = `
-                        const CACHE_NAME = 'optimus-pwa-v1';
-                        self.addEventListener('install', (event) => {
-                            self.skipWaiting();
-                            event.waitUntil(
-                                caches.open(CACHE_NAME).then((cache) => cache.addAll([self.location.href]).catch(() => {}))
-                            );
-                        });
-                        self.addEventListener('activate', (event) => {
-                            event.waitUntil(self.clients.claim());
-                        });
-                        self.addEventListener('fetch', (event) => {
-                            if (event.request.method !== 'GET') return;
-                            event.respondWith(
-                                caches.match(event.request).then((cached) => {
-                                    const fetched = fetch(event.request).then((res) => {
-                                        if (res && res.status === 200) {
-                                            const copy = res.clone();
-                                            caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
-                                        }
-                                        return res;
-                                    }).catch(() => cached);
-                                    return cached || fetched;
-                                })
-                            );
-                        });
-                    `;
-                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                    const swUrl = URL.createObjectURL(swBlob);
-                    navigator.serviceWorker.register(swUrl).catch(() => {});
-                }
-            } catch (e) {
-                console.warn("SW registration skipped:", e);
-            }
-        }
-
         function initHomeScreenAssets() {
             try {
-                // Render high-res 512x512 PNG double-ring glowing 'O' + barbell icon for Samsung S24 Android & iOS
                 const canvas = document.createElement('canvas');
                 canvas.width = 512;
                 canvas.height = 512;
@@ -1313,7 +1154,7 @@
                 ctx.stroke();
                 ctx.restore();
 
-                // Barbell shafts (left & right of 'O')
+                // Barbell shafts
                 ctx.fillStyle = neonGrad;
                 ctx.beginPath();
                 ctx.roundRect(144, 246, 62, 20, 8);
@@ -1324,7 +1165,6 @@
                 ctx.save();
                 ctx.shadowColor = '#00f0ff';
                 ctx.shadowBlur = 12;
-                // Left plates
                 ctx.fillStyle = '#00f0ff';
                 ctx.beginPath();
                 ctx.roundRect(126, 210, 15, 92, 6);
@@ -1340,7 +1180,6 @@
                 ctx.roundRect(87, 234, 11, 44, 4);
                 ctx.fill();
 
-                // Right plates
                 ctx.fillStyle = '#a855f7';
                 ctx.beginPath();
                 ctx.roundRect(371, 210, 15, 92, 6);
@@ -1358,88 +1197,41 @@
                 ctx.restore();
 
                 const pngDataUrl = canvas.toDataURL('image/png');
+                window.__optimusIconPngDataUrl = pngDataUrl;
 
-                // Inject into apple-touch-icon & modal preview
+                const modalImg = document.getElementById('modal-icon-preview');
+                if (modalImg) modalImg.src = pngDataUrl;
+
+                const faviconEl = document.getElementById('favicon-link');
                 const appleIcon = document.getElementById('apple-touch-icon-link');
-                if (appleIcon && !appleIcon.getAttribute('href').endsWith('icon.svg')) appleIcon.href = pngDataUrl;
-
-                const previewImg = document.getElementById('homescreen-icon-preview');
-                if (previewImg) previewImg.src = pngDataUrl;
-
-                // Build dynamic Web App Manifest with real ./icon.svg + PNG fallback
-                const baseUrl = window.location.href.split('#')[0].split('?')[0];
-                const iconUrl = new URL('./icon.svg', baseUrl).href;
-                const manifest = {
-                    name: "OPTIMUS — 3-Day Full Body Tracker",
-                    short_name: "Optimus",
-                    description: "Science-backed 3x/week Full Body hypertrophy tracker capped at 60 minutes.",
-                    start_url: baseUrl,
-                    scope: baseUrl,
-                    display: "standalone",
-                    orientation: "portrait",
-                    background_color: "#070913",
-                    theme_color: "#070913",
-                    categories: ["health", "fitness", "sports"],
-                    icons: [
-                        { src: iconUrl, sizes: "any", type: "image/svg+xml", purpose: "any maskable" },
-                        { src: pngDataUrl, sizes: "512x512", type: "image/png", purpose: "any" }
-                    ],
-                    shortcuts: [
-                        {
-                            name: "Day 1: Full Body A",
-                            short_name: "Day 1",
-                            description: "Launch Day 1 Full Body A in Focus Mode",
-                            url: `${baseUrl}?day=1`,
-                            icons: [{ src: iconUrl, sizes: "any", type: "image/svg+xml" }]
-                        },
-                        {
-                            name: "Day 2: Full Body B",
-                            short_name: "Day 2",
-                            description: "Launch Day 2 Full Body B in Focus Mode",
-                            url: `${baseUrl}?day=2`,
-                            icons: [{ src: iconUrl, sizes: "any", type: "image/svg+xml" }]
-                        },
-                        {
-                            name: "Day 3: Full Body C",
-                            short_name: "Day 3",
-                            description: "Launch Day 3 Full Body C in Focus Mode",
-                            url: `${baseUrl}?day=3`,
-                            icons: [{ src: iconUrl, sizes: "any", type: "image/svg+xml" }]
-                        }
-                    ]
-                };
-
-                const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-                const manifestUrl = URL.createObjectURL(manifestBlob);
-                const manifestLink = document.getElementById('web-manifest-link');
-                if (manifestLink) manifestLink.href = manifestUrl;
-
-                registerOfflineServiceWorker();
+                if (faviconEl) faviconEl.href = pngDataUrl;
+                if (appleIcon) appleIcon.href = pngDataUrl;
             } catch (e) {
-                console.warn("PWA asset setup skipped:", e);
+                console.warn("Icon generation skipped:", e);
             }
         }
 
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredInstallPrompt = e;
-            const btn = document.getElementById('native-install-btn');
-            if (btn) btn.classList.remove('hidden');
-        });
+        function openIconModal() {
+            if (!window.__optimusIconPngDataUrl) initHomeScreenAssets();
+            const modalImg = document.getElementById('modal-icon-preview');
+            if (modalImg) modalImg.src = window.__optimusIconPngDataUrl;
+            document.getElementById('icon-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
 
-        window.addEventListener('appinstalled', () => {
-            deferredInstallPrompt = null;
-            showToast("Optimus installed to your Samsung S24!");
-        });
+        function closeIconModal() {
+            document.getElementById('icon-modal').classList.add('hidden');
+        }
 
-        async function triggerNativeInstall() {
-            if (!deferredInstallPrompt) return;
-            deferredInstallPrompt.prompt();
-            await deferredInstallPrompt.userChoice;
-            deferredInstallPrompt = null;
-            const btn = document.getElementById('native-install-btn');
-            if (btn) btn.classList.add('hidden');
-            closeInstallModal();
+        function downloadIconPng() {
+            if (!window.__optimusIconPngDataUrl) initHomeScreenAssets();
+            const a = document.createElement('a');
+            a.href = window.__optimusIconPngDataUrl;
+            a.download = 'icon.png';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showToast("Downloading icon.png (or press & hold the image to save)!");
         }
 
         // --- 7. WORKOUT LOGGER & 3-DAY TEMPLATE SELECTOR ---
@@ -1536,7 +1328,6 @@
             const icon = document.getElementById('focus-dnd-icon');
 
             if (focusDndActive) {
-                // Keep screen awake during workout via Screen Wake Lock API
                 try {
                     if ('wakeLock' in navigator) {
                         wakeLockSentinel = await navigator.wakeLock.request('screen');
@@ -1554,7 +1345,7 @@
                     icon.classList.remove('text-purple-400');
                     icon.classList.add('text-white');
                 }
-                showToast('Focus Mode ON • Screen awake (Swipe down for phone DND)');
+                showToast('Focus Mode ON • Screen awake');
             } else {
                 if (wakeLockSentinel) {
                     try {
@@ -1604,15 +1395,15 @@
                     : '';
 
                 const techniqueLine = ex.technique
-                    ? `<p class="text-[11px] font-medium text-cyan-600 dark:text-cyan-300/90 mt-1 flex items-center gap-1"><i data-lucide="sparkles" class="w-3 h-3 text-purple-400 shrink-0"></i> ${ex.technique}</p>`
+                    ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1"><i data-lucide="sparkles" class="w-3 h-3 text-cyan-400 shrink-0"></i> ${ex.technique}</p>`
                     : '';
 
                 return `
-                <div class="bg-white dark:bg-[#0d1122] rounded-3xl border border-slate-200 dark:border-cyan-500/20 p-4 sm:p-5 shadow-sm">
+                <div class="bg-white dark:bg-[#0d1122] p-5 rounded-3xl border border-slate-200 dark:border-cyan-500/20 shadow-sm">
                     <div class="flex items-start justify-between gap-2 mb-3">
                         <div>
                             <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300">${ex.muscle}</span>
+                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[#131933] text-slate-600 dark:text-slate-300">${ex.muscle}</span>
                                 ${pairBadge}
                                 ${targetRepsBadge}
                             </div>
@@ -1689,12 +1480,10 @@
                 });
             });
 
-            // Update Cyberpunk Gradient Progress Bar
             const pct = totalSets === 0 ? 0 : Math.round((completedSets / totalSets) * 100);
             const progBar = document.getElementById('session-progress-bar');
             if (progBar) progBar.style.width = `${pct}%`;
 
-            // Estimate duration accounting for supersets & trisets (~3.15 mins per working set)
             const estMinutes = totalSets === 0 ? 0 : Math.round(totalSets * 3.15);
             const estEl = document.getElementById('live-est-duration');
             estEl.textContent = `~${estMinutes} min`;
@@ -1743,11 +1532,9 @@
             set.completed = !set.completed;
 
             if (set.completed) {
-                // Start 60-min session countdown automatically on first set
                 if (!sessionClockRunning && sessionSecondsRemaining === 3600) {
                     toggleSessionClock();
                 }
-                // Show & auto-start rest timer tailored to straight, superset, or triset pacing
                 const restDuration = ex.restSec || (ex.pair && ex.pair.includes('Triset') ? 30 : ex.pair && ex.pair.includes('Superset') ? 60 : 120);
                 showRestTimer();
                 setTimer(restDuration);
@@ -1779,7 +1566,6 @@
             };
 
             state.history.unshift(newSession);
-            // Reset 60-min clock, hide rest timer, and automatically queue up the next day in the 3-day rotation
             if (sessionClockRunning) toggleSessionClock();
             sessionSecondsRemaining = 3600;
             updateSessionClockDisplay();
@@ -1945,15 +1731,6 @@
             lucide.createIcons();
         }
 
-        function resetTimer() {
-            clearInterval(timerInterval);
-            timerRunning = false;
-            timerSeconds = 90;
-            updateTimerDisplay();
-            document.getElementById('timer-icon').setAttribute('data-lucide', 'play');
-            lucide.createIcons();
-        }
-
         function setTimer(sec) {
             timerSeconds = sec;
             updateTimerDisplay();
@@ -2017,7 +1794,6 @@
             document.getElementById('kpi-1rm').innerHTML = `${Math.round(formatWeight(best1RM))} <span class="text-sm font-normal text-slate-400 unit-label">${state.unit}</span>`;
             document.getElementById('kpi-1rm-lift').textContent = best1RMLift;
 
-            // PR Leaderboard
             const topPRs = Object.values(prMap).sort((a, b) => b.est1RM - a.est1RM).slice(0, 4);
             document.getElementById('pr-list').innerHTML = topPRs.length
                 ? topPRs.map(pr => `
@@ -2034,7 +1810,6 @@
                 `).join('')
                 : `<div class="p-6 text-center text-xs text-slate-400 rounded-2xl bg-slate-50 dark:bg-[#131933]/60">Your Personal Records will automatically appear here after your first session.</div>`;
 
-            // Recent Workouts Mini
             document.getElementById('recent-workouts-mini').innerHTML = state.history.length
                 ? state.history.slice(0, 3).map(w => {
                     const vol = w.exercises.reduce((acc, ex) => acc + ex.sets.reduce((sAcc, s) => sAcc + s.weight * s.reps, 0), 0);
@@ -2110,7 +1885,6 @@
             const yMax = d3.max(dataPoints, d => d.value) * 1.12;
             const y = d3.scaleLinear().domain([0, yMax]).range([innerH, 0]);
 
-            // Grid lines
             g.append('g')
                 .call(d3.axisLeft(y).ticks(4).tickSize(-innerW))
                 .selectAll('line')
@@ -2123,7 +1897,6 @@
                 .style('font-size', '11px')
                 .style('font-family', 'JetBrains Mono, monospace');
 
-            // X-axis dates
             const xAxis = d3.axisBottom(x).tickFormat(i => d3.timeFormat('%b %d')(dataPoints[i].date));
             g.append('g')
                 .attr('transform', `translate(0,${innerH})`)
@@ -2134,7 +1907,6 @@
 
             g.selectAll('.domain').remove();
 
-            // Cyberpunk Cyan-to-Purple Gradient Area & Stroke
             const defs = svg.append('defs');
             const grad = defs.append('linearGradient')
                 .attr('id', 'areaGrad')
@@ -2161,7 +1933,6 @@
                 .attr('fill', 'url(#areaGrad)')
                 .attr('d', area);
 
-            // Line
             const line = d3.line()
                 .x((_, i) => x(i))
                 .y(d => y(d.value))
@@ -2174,7 +1945,6 @@
                 .attr('stroke-width', 3)
                 .attr('d', line);
 
-            // Points
             g.selectAll('circle')
                 .data(dataPoints)
                 .enter()
@@ -2333,14 +2103,6 @@
             showToast(`Loaded "${session.title}"`);
         }
 
-        function resetDemoData() {
-            state.history = generateDefaultHistory();
-            saveState();
-            renderHistory();
-            renderDashboard();
-            showToast("Restored 3-Day Full Body sample logs");
-        }
-
         // --- 13. CALCULATORS (1RM & BARBELL PLATES) ---
         function calculate1RM() {
             const w = parseFloat(document.getElementById('calc-weight').value) || 0;
@@ -2444,7 +2206,6 @@
             calculatePlates();
             lucide.createIcons();
 
-            // Support direct Home Screen shortcut launch (?day=1, ?day=2, ?day=3)
             const params = new URLSearchParams(window.location.search);
             const shortcutDay = parseInt(params.get('day'), 10);
             if (shortcutDay >= 1 && shortcutDay <= 3) {
