@@ -1,0 +1,2456 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>OPTIMUS — 3x/Week Full Body Hypertrophy Tracker</title>
+
+    <!-- PWA & Mobile Home Screen App Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Optimus">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Optimus">
+    <meta name="theme-color" content="#070913">
+    <meta name="description" content="Optimus: Science-backed 3-day full body strength & hypertrophy tracker capped at 60 minutes.">
+    <!-- Custom Double-Ring Geometric 'O' + Barbell Home Screen Emblem Icon (Samsung S24 Android & iOS Ready) -->
+    <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230c152e'/%3E%3Cstop offset='100%25' stop-color='%23050711'/%3E%3C/linearGradient%3E%3ClinearGradient id='ring' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='55%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='256' r='194' fill='none' stroke='url(%23ring)' stroke-width='12' opacity='0.9'/%3E%3Ccircle cx='256' cy='256' r='174' fill='none' stroke='url(%23ring)' stroke-width='5' opacity='0.55'/%3E%3Crect x='220' y='198' width='72' height='116' rx='36' fill='none' stroke='url(%23ring)' stroke-width='20'/%3E%3Crect x='146' y='246' width='58' height='20' rx='8' fill='url(%23ring)'/%3E%3Crect x='308' y='246' width='58' height='20' rx='8' fill='url(%23ring)'/%3E%3Crect x='128' y='212' width='16' height='88' rx='6' fill='%2300f0ff'/%3E%3Crect x='106' y='224' width='14' height='64' rx='5' fill='%23a855f7'/%3E%3Crect x='88' y='236' width='10' height='40' rx='4' fill='%2300f0ff'/%3E%3Crect x='368' y='212' width='16' height='88' rx='6' fill='%23a855f7'/%3E%3Crect x='392' y='224' width='14' height='64' rx='5' fill='%2300f0ff'/%3E%3Crect x='414' y='236' width='10' height='40' rx='4' fill='%23a855f7'/%3E%3C/svg%3E">
+    <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="512x512" href="">
+    <link id="web-manifest-link" rel="manifest" href="">
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfeff',
+                            100: '#cffafe',
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                            700: '#0e7490',
+                        },
+                        cyber: {
+                            bg: '#070913',
+                            card: '#0d1122',
+                            elevated: '#131933',
+                            cyan: '#00f0ff',
+                            purple: '#a855f7',
+                            magenta: '#ec4899'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- D3.js for Analytics & Charts -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <!-- Tone.js for Rest Timer Sound Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Smooth custom scrollbars & mobile safe-area handling */
+        body {
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(34, 211, 238, 0.25);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(168, 85, 247, 0.45);
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #06b6d4 0%, #9333ea 100%);
+            color: #ffffff;
+            box-shadow: 0 0 18px rgba(6, 182, 212, 0.4);
+        }
+        .cyber-glow-cyan {
+            box-shadow: 0 0 22px rgba(0, 240, 255, 0.16);
+        }
+        .cyber-glow-purple {
+            box-shadow: 0 0 22px rgba(168, 85, 247, 0.18);
+        }
+        .cyber-text-gradient {
+            background: linear-gradient(90deg, #00f0ff 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .cyber-bar-gradient {
+            background: linear-gradient(90deg, #00f0ff 0%, #6366f1 50%, #a855f7 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#070913] dark:text-slate-100 min-h-screen font-sans antialiased transition-colors duration-200 selection:bg-cyan-400 selection:text-slate-950">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-[#070913]/85 border-b border-slate-200 dark:border-cyan-500/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <!-- Brand Logo (Option 1: Dark Cyberpunk Cyan-to-Violet Branding) -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-purple-600 p-[1.5px] shadow-lg shadow-cyan-500/25 shrink-0">
+                    <div class="w-full h-full rounded-[10.5px] bg-[#0a0f1f] flex items-center justify-center text-cyan-300">
+                        <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="logoGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#00f0ff"/>
+                                    <stop offset="55%" stop-color="#6366f1"/>
+                                    <stop offset="100%" stop-color="#a855f7"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="32" cy="32" r="26" stroke="url(#logoGrad)" stroke-width="2.2"/>
+                            <circle cx="32" cy="32" r="22.5" stroke="url(#logoGrad)" stroke-width="1" opacity="0.6"/>
+                            <rect x="27.5" y="24" width="9" height="16" rx="4.5" stroke="url(#logoGrad)" stroke-width="2.8"/>
+                            <rect x="17" y="30.5" width="8.5" height="3" rx="1.5" fill="url(#logoGrad)"/>
+                            <rect x="38.5" y="30.5" width="8.5" height="3" rx="1.5" fill="url(#logoGrad)"/>
+                            <rect x="14" y="26" width="2.4" height="12" rx="1" fill="#00f0ff"/>
+                            <rect x="10.8" y="27.8" width="2.2" height="8.4" rx="1" fill="#a855f7"/>
+                            <rect x="47.6" y="26" width="2.4" height="12" rx="1" fill="#a855f7"/>
+                            <rect x="51" y="27.8" width="2.2" height="8.4" rx="1" fill="#00f0ff"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-extrabold tracking-[0.14em] text-lg leading-none cyber-text-gradient">OPTIMUS</span>
+                        <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/25">3x Full Body • ≤60m</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Hypertrophy & Strength Telemetry</p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs (Desktop) -->
+            <nav class="hidden md:flex items-center gap-1.5 bg-slate-100 dark:bg-[#0d1122] border border-transparent dark:border-cyan-500/15 p-1 rounded-2xl">
+                <button onclick="switchTab('logger')" id="nav-logger" class="nav-btn tab-active px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i> Workout
+                </button>
+                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-cyan-300 transition-all flex items-center gap-2">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard
+                </button>
+                <button onclick="switchTab('history')" id="nav-history" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-cyan-300 transition-all flex items-center gap-2">
+                    <i data-lucide="history" class="w-4 h-4"></i> History
+                </button>
+                <button onclick="switchTab('tools')" id="nav-tools" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-cyan-300 transition-all flex items-center gap-2">
+                    <i data-lucide="calculator" class="w-4 h-4"></i> 1RM & Plates
+                </button>
+            </nav>
+
+            <!-- Right Utility Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Unit Toggle -->
+                <button onclick="toggleUnit()" id="unit-toggle" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-purple-500/25 hover:bg-slate-200 dark:hover:bg-purple-500/20 text-xs font-mono font-bold tracking-wider dark:text-purple-300 transition">
+                    KG
+                </button>
+
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-cyan-500/20 hover:bg-slate-200 dark:hover:bg-cyan-500/15 text-slate-600 dark:text-cyan-300 transition" title="Toggle Theme">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+
+                <!-- Export JSON -->
+                <button onclick="exportData()" class="p-2 rounded-xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-cyan-500/20 hover:bg-slate-200 dark:hover:bg-cyan-500/15 text-slate-600 dark:text-cyan-300 transition hidden sm:flex" title="Export Workout Data">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#070913]/95 backdrop-blur-xl border-t border-slate-200 dark:border-cyan-500/20 flex justify-around items-center px-2 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]">
+        <button onclick="switchTab('logger')" id="m-nav-logger" class="m-nav-btn text-cyan-600 dark:text-cyan-400 flex flex-col items-center gap-1 p-1.5 rounded-xl text-[11px] font-semibold">
+            <i data-lucide="plus-circle" class="w-5 h-5"></i>
+            <span>Workout</span>
+        </button>
+        <button onclick="switchTab('dashboard')" id="m-nav-dashboard" class="m-nav-btn text-slate-500 dark:text-slate-400 flex flex-col items-center gap-1 p-1.5 rounded-xl text-[11px] font-semibold">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+            <span>Dashboard</span>
+        </button>
+        <button onclick="switchTab('history')" id="m-nav-history" class="m-nav-btn text-slate-500 dark:text-slate-400 flex flex-col items-center gap-1 p-1.5 rounded-xl text-[11px] font-semibold">
+            <i data-lucide="history" class="w-5 h-5"></i>
+            <span>History</span>
+        </button>
+        <button onclick="switchTab('tools')" id="m-nav-tools" class="m-nav-btn text-slate-500 dark:text-slate-400 flex flex-col items-center gap-1 p-1.5 rounded-xl text-[11px] font-semibold">
+            <i data-lucide="calculator" class="w-5 h-5"></i>
+            <span>Calculators</span>
+        </button>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-32 md:pb-16">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: WORKOUT LOGGER (3-DAY FULL BODY ≤60 MIN)            -->
+        <!-- ========================================================= -->
+        <section id="tab-logger" class="space-y-5">
+            <!-- Simple 3-Day Template Quick Selector (Option 1 Cyberpunk Pills) -->
+            <div class="bg-white dark:bg-[#0d1122] p-4 rounded-3xl border border-slate-200 dark:border-cyan-500/20 shadow-sm cyber-glow-cyan">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-cyan-300/80 flex items-center gap-1.5">
+                        <i data-lucide="calendar-days" class="w-3.5 h-3.5 text-cyan-400"></i> Select 3-Day Full Body Routine
+                    </span>
+                    <span id="next-up-badge" class="text-[11px] font-mono font-semibold text-purple-600 dark:text-purple-400"></span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <button onclick="selectDayFullScreen(0)" id="quick-tpl-0" class="quick-tpl-btn p-3 rounded-2xl border-2 border-cyan-400 bg-cyan-50/70 dark:bg-cyan-500/15 text-left transition-all active:scale-[0.98]">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-600 dark:text-cyan-300">Day 1</span>
+                            <span class="text-[11px] font-mono text-slate-500 dark:text-cyan-300/70">~54m</span>
+                        </div>
+                        <p class="font-bold text-sm mt-0.5 text-slate-900 dark:text-white">Full Body A</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">Squat • Push/Pull • Arm/Delt Triset • Abs</p>
+                    </button>
+
+                    <button onclick="selectDayFullScreen(1)" id="quick-tpl-1" class="quick-tpl-btn p-3 rounded-2xl border border-slate-200 dark:border-purple-500/25 bg-white dark:bg-[#131933]/80 hover:border-purple-400 text-left transition-all active:scale-[0.98]">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600 dark:text-purple-400">Day 2</span>
+                            <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">~54m</span>
+                        </div>
+                        <p class="font-bold text-sm mt-0.5 text-slate-900 dark:text-white">Full Body B</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">RDL • Dips/Pull • Arm/Delt Triset • Abs</p>
+                    </button>
+
+                    <button onclick="selectDayFullScreen(2)" id="quick-tpl-2" class="quick-tpl-btn p-3 rounded-2xl border border-slate-200 dark:border-fuchsia-500/25 bg-white dark:bg-[#131933]/80 hover:border-fuchsia-400 text-left transition-all active:scale-[0.98]">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-fuchsia-600 dark:text-fuchsia-400">Day 3</span>
+                            <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">~54m</span>
+                        </div>
+                        <p class="font-bold text-sm mt-0.5 text-slate-900 dark:text-white">Full Body C</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">Split Squat • Bench/Row • Triset • Abs</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Session Workspace (Expands Full Screen when a Day is selected) -->
+            <div id="active-session-wrapper" class="space-y-5">
+                <!-- Full-Screen Sticky Top Bar (Visible in Full-Screen Day Mode) -->
+                <div id="fullscreen-day-bar" class="hidden sticky top-0 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 pt-1 pb-2.5 bg-white dark:bg-[#070913] border-b border-slate-200 dark:border-cyan-500/20 shadow-md">
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3 items-center max-w-4xl mx-auto">
+                        <button onclick="exitFullScreenToDashboard()" class="w-full h-11 px-2.5 rounded-xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-cyan-500/25 hover:bg-slate-200 dark:hover:bg-cyan-500/15 text-xs sm:text-sm font-bold text-slate-800 dark:text-cyan-200 flex items-center justify-center gap-1.5 text-center transition">
+                            <i data-lucide="layout-dashboard" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+                            <span class="truncate">Dashboard</span>
+                        </button>
+                        <button onclick="toggleFocusDND()" id="focus-dnd-btn" class="w-full h-11 px-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 text-purple-600 dark:text-purple-300 border border-purple-500/30 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 text-center transition active:scale-[0.98]" title="Toggle Focus Mode & Do Not Disturb">
+                            <i data-lucide="moon" id="focus-dnd-icon" class="w-3.5 h-3.5 text-purple-400 shrink-0"></i>
+                            <span id="focus-dnd-label" class="truncate">Focus Mode</span>
+                        </button>
+                        <button onclick="finishWorkout()" class="w-full h-11 px-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-cyan-500/25 flex items-center justify-center gap-1.5 text-center transition">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+                            <span class="truncate">Finish</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Active Session Header Card -->
+                <div class="bg-white dark:bg-[#0d1122] p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-cyan-500/20 shadow-sm">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Current Routine</span>
+                                <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[#131933] text-slate-500 dark:text-purple-300 border border-transparent dark:border-purple-500/25 font-mono font-medium">60-MIN CAP</span>
+                            </div>
+                            <input type="text" id="workout-title" value="Day 1: Full Body A (Quad & Horizontal)" class="w-full text-xl sm:text-2xl font-extrabold bg-transparent border-b border-transparent focus:border-cyan-400 focus:outline-none pb-1" placeholder="Workout Name...">
+                            <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-[#131933] mt-2 overflow-hidden">
+                                <div id="session-progress-bar" class="h-full cyber-bar-gradient rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">
+                                Equipment: Barbell • Squat Rack • Dumbbells • Dip Bars • Single High/Low Cable
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="openExerciseModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-cyan-500/25 hover:bg-slate-200 dark:hover:bg-cyan-500/15 text-sm font-semibold dark:text-cyan-200 flex items-center gap-2 transition">
+                                <i data-lucide="plus" class="w-4 h-4 text-cyan-400"></i> Add Exercise
+                            </button>
+                            <button onclick="finishWorkout()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white text-sm font-bold shadow-lg shadow-cyan-500/25 flex items-center gap-2 transition">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i> Finish Session
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Live Session Telemetry Bar (Option 1 Cyberpunk Rings & Readouts) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-cyan-500/15">
+                        <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-[#131933]/70 border border-transparent dark:border-cyan-500/15">
+                            <span class="text-[11px] uppercase tracking-wider text-slate-400">60-Min Cap Clock</span>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <p id="session-clock" class="font-mono font-bold text-lg text-cyan-500 dark:text-cyan-400">60:00</p>
+                                <button onclick="toggleSessionClock()" id="session-clock-btn" class="text-[11px] px-2 py-0.5 rounded-md bg-white dark:bg-[#0d1122] border border-slate-200 dark:border-cyan-500/30 hover:border-cyan-400 font-semibold dark:text-cyan-300 transition">Start</button>
+                            </div>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-[#131933]/70 border border-transparent dark:border-purple-500/15">
+                            <span class="text-[11px] uppercase tracking-wider text-slate-400">Est. Routine Time</span>
+                            <p id="live-est-duration" class="font-mono font-bold text-lg text-slate-800 dark:text-purple-300 mt-0.5">~54 min</p>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-[#131933]/70 border border-transparent dark:border-fuchsia-500/15">
+                            <span class="text-[11px] uppercase tracking-wider text-slate-400">Working Sets</span>
+                            <p id="live-sets-count" class="font-mono font-bold text-lg dark:text-fuchsia-300 mt-0.5">0 / 0</p>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-[#131933]/70 border border-transparent dark:border-cyan-500/15">
+                            <span class="text-[11px] uppercase tracking-wider text-slate-400">Session Volume</span>
+                            <p id="live-volume-count" class="font-mono font-bold text-lg dark:text-cyan-300 mt-0.5">0 <span class="unit-label text-xs font-normal text-slate-400">kg</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Exercises Container -->
+                <div id="active-exercises-list" class="space-y-4"></div>
+            </div>
+
+            <!-- Empty State for Active Workout -->
+            <div id="empty-workout-state" class="hidden text-center py-14 bg-white dark:bg-[#0d1122] rounded-3xl border border-dashed border-slate-300 dark:border-cyan-500/30">
+                <div class="w-14 h-14 rounded-2xl bg-cyan-50 dark:bg-cyan-500/10 text-cyan-400 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="dumbbell" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-lg font-bold">No Exercises in Session</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-1 mb-5">Select Day 1, 2, or 3 above or add exercises from your home-gym library.</p>
+                <div class="flex justify-center gap-3">
+                    <button onclick="selectDayFullScreen(0)" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-sm font-semibold">Load Day 1</button>
+                    <button onclick="openExerciseModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#131933] text-sm font-semibold">Browse Library</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: ANALYTICS DASHBOARD                                -->
+        <!-- ========================================================= -->
+        <section id="tab-dashboard" class="hidden space-y-6">
+            <!-- Header Row -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight cyber-text-gradient">Optimus Telemetry</h1>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">3x/week Full Body hypertrophy volume, frequency & personal records.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="px-3 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-600 dark:text-cyan-300 text-xs font-bold flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span> 3x/Wk Cap ≤60m
+                    </span>
+                </div>
+            </div>
+
+            <!-- KPI Summary Cards (Option 1 Cyan/Purple/Fuchsia Cyberpunk Accents) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white dark:bg-[#0d1122] p-5 rounded-3xl border border-slate-200 dark:border-cyan-500/25 shadow-sm cyber-glow-cyan">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">30-Day Volume</span>
+                        <div class="w-8 h-8 rounded-xl bg-cyan-50 dark:bg-cyan-500/15 text-cyan-500 dark:text-cyan-400 flex items-center justify-center">
+                            <i data-lucide="layers" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-extrabold font-mono dark:text-cyan-300" id="kpi-volume">0 <span class="text-sm font-normal text-slate-400 unit-label">kg</span></div>
+                    <p class="text-xs text-cyan-500 dark:text-cyan-400 font-medium mt-1 flex items-center gap-1">
+                        <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> Optimal 3x/wk stimulus
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-[#0d1122] p-5 rounded-3xl border border-slate-200 dark:border-purple-500/25 shadow-sm cyber-glow-purple">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Sessions</span>
+                        <div class="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-500/15 text-purple-500 dark:text-purple-400 flex items-center justify-center">
+                            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-extrabold font-mono dark:text-purple-300" id="kpi-workouts">0</div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" id="kpi-avg-duration">Avg duration: 54 min</p>
+                </div>
+
+                <div class="bg-white dark:bg-[#0d1122] p-5 rounded-3xl border border-slate-200 dark:border-fuchsia-500/25 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Est. 1RM Peak</span>
+                        <div class="w-8 h-8 rounded-xl bg-fuchsia-50 dark:bg-fuchsia-500/15 text-fuchsia-500 dark:text-fuchsia-400 flex items-center justify-center">
+                            <i data-lucide="trophy" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-extrabold font-mono dark:text-fuchsia-300" id="kpi-1rm">0 <span class="text-sm font-normal text-slate-400 unit-label">kg</span></div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate" id="kpi-1rm-lift">Barbell Back Squat</p>
+                </div>
+
+                <div class="bg-white dark:bg-[#0d1122] p-5 rounded-3xl border border-slate-200 dark:border-indigo-500/25 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Weekly Sets</span>
+                        <div class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-500 dark:text-indigo-400 flex items-center justify-center">
+                            <i data-lucide="flame" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-extrabold font-mono dark:text-indigo-300" id="kpi-weekly-sets">51</div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">17 sets × 3 days/wk</p>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Main Trend Chart (D3.js) -->
+                <div class="lg:col-span-2 bg-white dark:bg-[#0d1122] p-6 rounded-3xl border border-slate-200 dark:border-cyan-500/20 shadow-sm flex flex-col">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h2 class="font-bold text-lg">Full Body Progression</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Track session tonnage or estimated 1RM over time</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select id="chart-metric-select" onchange="renderCharts()" class="bg-slate-100 dark:bg-[#131933] dark:text-cyan-300 text-xs font-semibold px-3 py-2 rounded-xl border border-transparent dark:border-cyan-500/25 focus:ring-2 focus:ring-cyan-400">
+                                <option value="volume">Session Volume</option>
+                                <option value="Barbell Back Squat">Squat Est. 1RM</option>
+                                <option value="Barbell Bench Press">Bench Press Est. 1RM</option>
+                                <option value="Barbell Romanian Deadlift">RDL Est. 1RM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="volume-chart-container" class="w-full h-64 sm:h-72 relative"></div>
+                </div>
+
+                <!-- Muscle Distribution Donut Chart (D3.js) -->
+                <div class="bg-white dark:bg-[#0d1122] p-6 rounded-3xl border border-slate-200 dark:border-purple-500/20 shadow-sm flex flex-col">
+                    <h2 class="font-bold text-lg mb-1">Muscle Split</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Working sets distribution across muscle groups</p>
+                    <div id="muscle-chart-container" class="w-full h-52 flex items-center justify-center relative"></div>
+                    <div id="muscle-legend" class="grid grid-cols-2 gap-2 mt-4 text-xs"></div>
+                </div>
+            </div>
+
+            <!-- Personal Records & Recent Activity -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- PR Leaderboard -->
+                <div class="bg-white dark:bg-[#0d1122] p-6 rounded-3xl border border-slate-200 dark:border-cyan-500/20 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="font-bold text-lg flex items-center gap-2">
+                            <i data-lucide="award" class="w-5 h-5 text-cyan-400"></i> All-Time Personal Records
+                        </h2>
+                    </div>
+                    <div id="pr-list" class="space-y-3"></div>
+                </div>
+
+                <!-- Recent Sessions Mini-Feed -->
+                <div class="bg-white dark:bg-[#0d1122] p-6 rounded-3xl border border-slate-200 dark:border-purple-500/20 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="font-bold text-lg">Recent Full Body Sessions</h2>
+                        <button onclick="switchTab('history')" class="text-xs font-semibold text-cyan-500 dark:text-cyan-400 hover:underline">View All</button>
+                    </div>
+                    <div id="recent-workouts-mini" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: WORKOUT HISTORY                                    -->
+        <!-- ========================================================= -->
+        <section id="tab-history" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight cyber-text-gradient">Training Log History</h1>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Review past sessions, inspect sets, or repeat a day's template.</p>
+                </div>
+                <button onclick="clearAllLogsAndPBs()" class="px-3.5 py-2 rounded-xl bg-rose-500/10 border border-rose-500/25 hover:bg-rose-500/20 text-xs font-semibold text-rose-600 dark:text-rose-400 transition self-start">
+                    Clear All Logs & PBs
+                </button>
+            </div>
+
+            <div id="history-list" class="space-y-4"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: STRENGTH CALCULATORS (1RM & PLATE LOADER)          -->
+        <!-- ========================================================= -->
+        <section id="tab-tools" class="hidden space-y-6">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight cyber-text-gradient">Strength Calculators</h1>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Estimate your 1-Rep Max and visualize barbell plate loading.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- 1RM Estimator -->
+                <div class="bg-white dark:bg-[#0d1122] p-6 rounded-3xl border border-slate-200 dark:border-cyan-500/20 shadow-sm space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-cyan-50 dark:bg-cyan-500/15 text-cyan-500 dark:text-cyan-400 flex items-center justify-center">
+                            <i data-lucide="gauge" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-lg">1-Rep Max (1RM) Calculator</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Epley Formula with working percentage chart</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1.5">Weight Lifted (<span class="unit-label">kg</span>)</label>
+                            <input type="number" id="calc-weight" value="100" oninput="calculate1RM()" class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-cyan-500/20 font-mono font-bold text-lg focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1.5">Repetitions (1–15)</label>
+                            <input type="number" id="calc-reps" value="6" min="1" max="15" oninput="calculate1RM()" class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-cyan-500/20 font-mono font-bold text-lg focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-purple-600 text-white flex items-center justify-between shadow-lg shadow-cyan-500/20">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider opacity-90 font-semibold">Estimated 1RM</span>
+                            <div class="text-3xl font-extrabold font-mono mt-0.5"><span id="calc-1rm-result">120</span> <span class="text-base font-normal unit-label">kg</span></div>
+                        </div>
+                        <i data-lucide="trophy" class="w-10 h-10 opacity-40"></i>
+                    </div>
+
+                    <!-- Percentage Breakdown Table -->
+                    <div id="calc-percentages" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2"></div>
+                </div>
+
+                <!-- Barbell Plate Loader -->
+                <div class="bg-white dark:bg-[#0d1122] p-6 rounded-3xl border border-slate-200 dark:border-purple-500/20 shadow-sm space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-purple-50 dark:bg-purple-500/15 text-purple-500 dark:text-purple-400 flex items-center justify-center">
+                            <i data-lucide="disc" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-lg">Barbell Plate Calculator</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Plates required per side (20kg / 45lb Olympic Bar)</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1.5">Target Barbell Weight (<span class="unit-label">kg</span>)</label>
+                        <input type="number" id="plate-target" value="140" step="2.5" oninput="calculatePlates()" class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-purple-500/20 font-mono font-bold text-lg focus:outline-none focus:ring-2 focus:ring-purple-400">
+                    </div>
+
+                    <!-- Visual Barbell Graphic -->
+                    <div class="p-6 rounded-2xl bg-slate-100 dark:bg-[#131933]/80 border border-transparent dark:border-purple-500/15 flex flex-col items-center justify-center min-h-[150px]">
+                        <div id="barbell-visual" class="flex items-center justify-center h-28 w-full overflow-x-auto"></div>
+                        <p id="plate-text-summary" class="text-xs font-mono font-semibold text-slate-600 dark:text-cyan-300 mt-4 text-center"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Rest Timer Pill (Hidden by default; shown automatically when a set is ticked complete) -->
+    <div id="rest-timer-bar" class="hidden fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto md:w-[26rem] z-[60] bg-[#0a0f1f]/95 text-white backdrop-blur-xl border border-cyan-400/50 p-3.5 rounded-2xl shadow-2xl shadow-cyan-500/20 flex items-center justify-between transition-all">
+        <div class="flex items-center gap-3">
+            <button onclick="startStopTimer()" id="timer-play-btn" class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 flex items-center justify-center transition shrink-0">
+                <i data-lucide="play" id="timer-icon" class="w-4 h-4 fill-current"></i>
+            </button>
+            <div>
+                <div class="text-[10px] uppercase tracking-wider text-cyan-400 font-bold">Rest Telemetry</div>
+                <div id="timer-display" class="font-mono font-extrabold text-xl leading-none text-white">02:00</div>
+            </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+            <button onclick="setTimer(30)" class="px-2 py-1.5 rounded-lg bg-[#131933] border border-cyan-500/20 hover:border-cyan-400 text-xs font-mono font-semibold text-cyan-200">0:30</button>
+            <button onclick="setTimer(60)" class="px-2 py-1.5 rounded-lg bg-[#131933] border border-cyan-500/20 hover:border-cyan-400 text-xs font-mono font-semibold text-cyan-200">1:00</button>
+            <button onclick="setTimer(120)" class="px-2 py-1.5 rounded-lg bg-[#131933] border border-cyan-500/20 hover:border-cyan-400 text-xs font-mono font-semibold text-cyan-200">2:00</button>
+            <button onclick="dismissTimer()" class="p-1.5 rounded-lg text-slate-400 hover:text-white" title="Dismiss Timer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal: Add Exercise (Home Gym Equipment Only) -->
+    <div id="exercise-modal" class="hidden fixed inset-0 z-[70] bg-[#070913]/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#0d1122] border border-slate-200 dark:border-cyan-500/30 rounded-3xl w-full max-w-lg max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-slate-200 dark:border-cyan-500/15 flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-lg">Equipment Exercise Library</h3>
+                    <p class="text-[11px] text-slate-500 dark:text-cyan-300/70">Barbell • Rack • Dumbbells • Dip Bars • Single Cable</p>
+                </div>
+                <button onclick="closeExerciseModal()" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#131933]">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-4 border-b border-slate-200 dark:border-cyan-500/15 space-y-3">
+                <input type="text" id="exercise-search" oninput="filterExercises()" placeholder="Search movement, equipment, or muscle..." class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-cyan-500/20 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                <div class="flex gap-1.5 overflow-x-auto pb-1" id="muscle-filter-pills">
+                    <button onclick="setMuscleFilter('All')" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-cyan-500 to-purple-600 text-white shrink-0">All</button>
+                    <button onclick="setMuscleFilter('Legs')" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#131933] text-slate-600 dark:text-slate-300 shrink-0">Legs</button>
+                    <button onclick="setMuscleFilter('Chest')" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#131933] text-slate-600 dark:text-slate-300 shrink-0">Chest</button>
+                    <button onclick="setMuscleFilter('Back')" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#131933] text-slate-600 dark:text-slate-300 shrink-0">Back</button>
+                    <button onclick="setMuscleFilter('Shoulders')" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#131933] text-slate-600 dark:text-slate-300 shrink-0">Shoulders</button>
+                    <button onclick="setMuscleFilter('Arms')" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#131933] text-slate-600 dark:text-slate-300 shrink-0">Arms</button>
+                    <button onclick="setMuscleFilter('Core')" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#131933] text-slate-600 dark:text-slate-300 shrink-0">Core</button>
+                </div>
+            </div>
+            <div id="exercise-library-list" class="p-4 overflow-y-auto space-y-2 flex-1"></div>
+            <div class="p-4 border-t border-slate-200 dark:border-cyan-500/15 bg-slate-50 dark:bg-[#0a0f1f] flex gap-2">
+                <input type="text" id="custom-exercise-name" placeholder="Custom exercise name..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-[#131933] border border-slate-200 dark:border-cyan-500/20 text-sm">
+                <select id="custom-exercise-muscle" class="px-3 py-2 rounded-xl bg-white dark:bg-[#131933] border border-slate-200 dark:border-cyan-500/20 text-sm">
+                    <option value="Legs">Legs</option>
+                    <option value="Chest">Chest</option>
+                    <option value="Back">Back</option>
+                    <option value="Shoulders">Shoulders</option>
+                    <option value="Arms">Arms</option>
+                    <option value="Core">Core</option>
+                </select>
+                <button onclick="addCustomExercise()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-sm font-semibold hover:opacity-90">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add / Install Optimus App -->
+    <div id="install-modal" class="hidden fixed inset-0 z-50 bg-[#070913]/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#0d1122] border border-slate-200 dark:border-cyan-500/30 rounded-3xl w-full max-w-md max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-slate-200 dark:border-cyan-500/15 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-purple-600 p-[1.5px] shadow-md">
+                        <div class="w-full h-full rounded-[14.5px] bg-[#0a0f1f] flex items-center justify-center text-cyan-300">
+                            <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="19" stroke="#00f0ff" stroke-width="5.5"/>
+                                <rect x="8" y="30" width="48" height="4.5" rx="2.25" fill="#a855f7"/>
+                                <rect x="12" y="23" width="4.5" height="18.5" rx="1.5" fill="#ffffff"/>
+                                <rect x="47.5" y="23" width="4.5" height="18.5" rx="1.5" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-lg">Install Optimus App</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Offline PWA & Samsung S24 Setup</p>
+                    </div>
+                </div>
+                <button onclick="closeInstallModal()" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#131933]">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-4 text-sm overflow-y-auto">
+                <!-- Live Home Screen App Icon & Direct Actions -->
+                <div class="p-3.5 rounded-2xl bg-[#070913] border border-cyan-500/25 space-y-3">
+                    <div class="flex items-center gap-3.5">
+                        <div class="flex flex-col items-center shrink-0">
+                            <img id="homescreen-icon-preview" alt="Optimus App Icon" class="w-14 h-14 rounded-[14px] shadow-lg shadow-cyan-500/30 border border-cyan-400/40">
+                            <span class="text-[10px] font-semibold text-slate-300 mt-1">Optimus</span>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
+                                <span id="sw-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span id="sw-status-text">Offline PWA Ready</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">Includes 512px PNG icon, offline cache & long-press shortcuts for <strong>Day 1, Day 2 & Day 3</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="copyAppCode()" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:opacity-95 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-md shadow-cyan-500/20 transition">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Full Code
+                        </button>
+                        <button onclick="downloadAppHtml()" class="py-2.5 px-3 rounded-xl bg-[#131933] hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="file-down" class="w-3.5 h-3.5"></i> Save .HTML
+                        </button>
+                    </div>
+                </div>
+
+                <button id="native-install-btn" onclick="triggerNativeInstall()" class="hidden w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-extrabold shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2 transition">
+                    <i data-lucide="download" class="w-4 h-4"></i> Install Optimus App Now
+                </button>
+
+                <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-cyan-500/25 space-y-2">
+                    <div class="font-bold text-xs uppercase tracking-wider text-cyan-600 dark:text-cyan-400 flex items-center gap-1.5">
+                        <i data-lucide="zap" class="w-4 h-4"></i> Fast 30-Second S24 App Install
+                    </div>
+                    <ol class="list-decimal list-inside text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+                        <li>Tap <strong>Copy Full Code</strong> above.</li>
+                        <li>Open <strong>Chrome</strong> → go to <strong>tiiny.host</strong> (or GitHub Pages) → tap <strong>Paste HTML</strong> & paste your code to get an instant <code class="font-mono text-cyan-400">https://</code> link.</li>
+                        <li>Open that link in <strong>Chrome</strong> on your S24 and tap <strong>Install Now</strong> (or <strong>⋮ → Install app</strong>).</li>
+                        <li>It installs onto your S24 App Drawer & Home Screen as a full-screen offline app!</li>
+                    </ol>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-[#131933] border border-transparent dark:border-purple-500/20 space-y-1.5">
+                    <div class="font-bold text-xs uppercase tracking-wider text-purple-600 dark:text-purple-400 flex items-center gap-1.5">
+                        <i data-lucide="package" class="w-4 h-4"></i> Want a Standalone Android .APK?
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Once hosted on your <code class="font-mono text-purple-300">https://</code> link, paste that URL into <strong>pwabuilder.com</strong> to generate a signed Android <strong>.APK</strong> package you can install directly on any Android phone.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed top-20 right-4 z-[80] transform translate-x-full opacity-0 transition-all duration-300 bg-[#0d1122] text-white border border-cyan-400/40 px-4 py-3 rounded-2xl shadow-xl shadow-cyan-500/20 font-semibold text-sm flex items-center gap-2.5">
+        <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400"></i>
+        <span id="toast-msg">Notification</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- APPLICATION LOGIC & DATA                                  -->
+    <!-- ========================================================= -->
+    <script>
+        // --- 1. EXPANDED HOME-GYM EXERCISE LIBRARY ---
+        // Equipment: Barbell, Squat Rack, Dumbbells, Dip Bars, Single High/Low Cable Pulley
+        const EXERCISE_LIBRARY = [
+            // LEGS (13)
+            { name: "Barbell Back Squat", muscle: "Legs", equipment: "Barbell + Squat Rack" },
+            { name: "Barbell Front Squat", muscle: "Legs", equipment: "Barbell + Squat Rack" },
+            { name: "Barbell Box Squat", muscle: "Legs", equipment: "Barbell + Squat Rack" },
+            { name: "Barbell Pause Back Squat", muscle: "Legs", equipment: "Barbell + Squat Rack" },
+            { name: "Barbell Romanian Deadlift", muscle: "Legs", equipment: "Barbell" },
+            { name: "Barbell Stiff-Leg Deadlift", muscle: "Legs", equipment: "Barbell" },
+            { name: "Barbell Good Morning", muscle: "Legs", equipment: "Barbell + Squat Rack" },
+            { name: "Barbell Hip Thrust", muscle: "Legs", equipment: "Barbell" },
+            { name: "Dumbbell Bulgarian Split Squat", muscle: "Legs", equipment: "Dumbbells" },
+            { name: "Dumbbell Goblet Squat", muscle: "Legs", equipment: "Dumbbells" },
+            { name: "Dumbbell Walking Lunges", muscle: "Legs", equipment: "Dumbbells" },
+            { name: "Dumbbell Romanian Deadlift", muscle: "Legs", equipment: "Dumbbells" },
+            { name: "Low Cable Pull-Through", muscle: "Legs", equipment: "Low Cable Pulley" },
+
+            // CHEST (12)
+            { name: "Barbell Bench Press", muscle: "Chest", equipment: "Barbell + Squat Rack" },
+            { name: "Incline Barbell Bench Press", muscle: "Chest", equipment: "Barbell + Squat Rack" },
+            { name: "Pause Barbell Bench Press", muscle: "Chest", equipment: "Barbell + Squat Rack" },
+            { name: "Flat Dumbbell Bench Press", muscle: "Chest", equipment: "Dumbbells" },
+            { name: "Incline Dumbbell Bench Press", muscle: "Chest", equipment: "Dumbbells" },
+            { name: "Flat Dumbbell Flyes", muscle: "Chest", equipment: "Dumbbells" },
+            { name: "Incline Dumbbell Flyes", muscle: "Chest", equipment: "Dumbbells" },
+            { name: "Dumbbell Squeeze Press", muscle: "Chest", equipment: "Dumbbells" },
+            { name: "Weighted Parallel Bar Dips", muscle: "Chest", equipment: "Dip Bars" },
+            { name: "Bodyweight Chest Dips", muscle: "Chest", equipment: "Dip Bars" },
+            { name: "Single-Arm High Cable Fly", muscle: "Chest", equipment: "High Cable Pulley" },
+            { name: "Single-Arm Low-to-High Cable Fly", muscle: "Chest", equipment: "Low Cable Pulley" },
+
+            // BACK (14)
+            { name: "Barbell Bent-Over Row", muscle: "Back", equipment: "Barbell" },
+            { name: "Barbell Pendlay Row", muscle: "Back", equipment: "Barbell" },
+            { name: "Barbell Rack Pull", muscle: "Back", equipment: "Barbell + Squat Rack" },
+            { name: "Barbell Shrugs", muscle: "Back", equipment: "Barbell" },
+            { name: "Single-Arm Dumbbell Row", muscle: "Back", equipment: "Dumbbells" },
+            { name: "Chest-Supported Incline DB Row", muscle: "Back", equipment: "Dumbbells" },
+            { name: "Dumbbell Pullover", muscle: "Back", equipment: "Dumbbells" },
+            { name: "Dumbbell Shrugs", muscle: "Back", equipment: "Dumbbells" },
+            { name: "High Pulley Lat Pulldown (Kneeling)", muscle: "Back", equipment: "High Cable Pulley" },
+            { name: "Single-Arm High Cable Pulldown", muscle: "Back", equipment: "High Cable Pulley" },
+            { name: "Straight-Arm High Cable Pulldown", muscle: "Back", equipment: "High Cable Pulley" },
+            { name: "Low Pulley Seated Cable Row", muscle: "Back", equipment: "Low Cable Pulley" },
+            { name: "Single-Arm Low Cable Row", muscle: "Back", equipment: "Low Cable Pulley" },
+            { name: "Dip Bar Inverted Row", muscle: "Back", equipment: "Dip Bars" },
+
+            // SHOULDERS (11)
+            { name: "Overhead Barbell Press", muscle: "Shoulders", equipment: "Barbell + Squat Rack" },
+            { name: "Push Press", muscle: "Shoulders", equipment: "Barbell + Squat Rack" },
+            { name: "Barbell Upright Row", muscle: "Shoulders", equipment: "Barbell" },
+            { name: "Seated Dumbbell Shoulder Press", muscle: "Shoulders", equipment: "Dumbbells" },
+            { name: "Standing Dumbbell Arnold Press", muscle: "Shoulders", equipment: "Dumbbells" },
+            { name: "Dumbbell Lateral Raise", muscle: "Shoulders", equipment: "Dumbbells" },
+            { name: "Incline Bench Rear Delt Fly", muscle: "Shoulders", equipment: "Dumbbells" },
+            { name: "Dumbbell Front Raise", muscle: "Shoulders", equipment: "Dumbbells" },
+            { name: "Low Cable Lateral Raise", muscle: "Shoulders", equipment: "Low Cable Pulley" },
+            { name: "High Cable Face Pulls", muscle: "Shoulders", equipment: "High Cable Pulley" },
+            { name: "Single-Arm High Cable Rear Delt Fly", muscle: "Shoulders", equipment: "High Cable Pulley" },
+
+            // ARMS (14)
+            { name: "Barbell Bicep Curl", muscle: "Arms", equipment: "Barbell" },
+            { name: "Barbell Skullcrushers", muscle: "Arms", equipment: "Barbell" },
+            { name: "Close-Grip Barbell Bench Press", muscle: "Arms", equipment: "Barbell + Squat Rack" },
+            { name: "Incline Dumbbell Curl", muscle: "Arms", equipment: "Dumbbells" },
+            { name: "Dumbbell Hammer Curl", muscle: "Arms", equipment: "Dumbbells" },
+            { name: "Dumbbell Concentration Curl", muscle: "Arms", equipment: "Dumbbells" },
+            { name: "Dumbbell Overhead Tricep Extension", muscle: "Arms", equipment: "Dumbbells" },
+            { name: "Dumbbell Skullcrushers", muscle: "Arms", equipment: "Dumbbells" },
+            { name: "Upright Tricep Dips", muscle: "Arms", equipment: "Dip Bars" },
+            { name: "High Cable Tricep Pushdown", muscle: "Arms", equipment: "High Cable Pulley" },
+            { name: "High Cable Overhead Tricep Extension", muscle: "Arms", equipment: "High Cable Pulley" },
+            { name: "Single-Arm Reverse Cable Pushdown", muscle: "Arms", equipment: "High Cable Pulley" },
+            { name: "Low Cable Bicep Curl", muscle: "Arms", equipment: "Low Cable Pulley" },
+            { name: "Low Cable Bayesian Curl", muscle: "Arms", equipment: "Low Cable Pulley" },
+
+            // CORE (6)
+            { name: "Dip Bar Hanging Knee/Leg Raise", muscle: "Core", equipment: "Dip Bars" },
+            { name: "Dip Bar L-Sit Hold", muscle: "Core", equipment: "Dip Bars" },
+            { name: "High Cable Kneeling Crunch", muscle: "Core", equipment: "High Cable Pulley" },
+            { name: "Low Cable Pallof Press", muscle: "Core", equipment: "Low Cable Pulley" },
+            { name: "Barbell Ab Rollout", muscle: "Core", equipment: "Barbell" },
+            { name: "Dumbbell Weighted Side Bend", muscle: "Core", equipment: "Dumbbells" }
+        ];
+
+        // --- 2. PEER-REVIEWED 3-DAY FULL BODY HYPERTROPHY TEMPLATES (≤60 MIN) ---
+        const WORKOUT_TEMPLATES = [
+            {
+                name: "Day 1: Full Body A (Quad & Horizontal)",
+                focus: "Antagonist Superset • Arm/Delt Triset • Direct Abs",
+                estDuration: 54,
+                exercises: [
+                    {
+                        name: "Barbell Back Squat",
+                        muscle: "Legs",
+                        pair: "Straight Sets",
+                        targetReps: "6–8 reps",
+                        technique: "Target: 6–8 reps • 3s eccentric • 1–2 RIR • Rest 2:00",
+                        restSec: 120,
+                        sets: [{ weight: 0, reps: 6 }, { weight: 0, reps: 6 }, { weight: 0, reps: 6 }]
+                    },
+                    {
+                        name: "Incline Dumbbell Bench Press",
+                        muscle: "Chest",
+                        pair: "Superset A1",
+                        targetReps: "8–10 reps",
+                        technique: "Target: 8–10 reps • Deep pec stretch • 1 RIR • 60s → A2",
+                        restSec: 60,
+                        sets: [{ weight: 0, reps: 8 }, { weight: 0, reps: 8 }, { weight: 0, reps: 8 }]
+                    },
+                    {
+                        name: "Chest-Supported Incline DB Row",
+                        muscle: "Back",
+                        pair: "Superset A2",
+                        targetReps: "10–12 reps",
+                        technique: "Target: 10–12 reps • 1s squeeze • Last set: +3 partials • 75s → A1",
+                        restSec: 75,
+                        sets: [{ weight: 0, reps: 10 }, { weight: 0, reps: 10 }, { weight: 0, reps: 10 }]
+                    },
+                    {
+                        name: "High Cable Kneeling Crunch",
+                        muscle: "Core",
+                        pair: "Core Focus",
+                        targetReps: "12–15 reps",
+                        technique: "Target: 12–15 reps • Spinal flexion • 2s squeeze • 0–1 RIR • Rest 60s",
+                        restSec: 60,
+                        sets: [{ weight: 0, reps: 12 }, { weight: 0, reps: 12 }]
+                    },
+                    {
+                        name: "Low Cable Bayesian Curl",
+                        muscle: "Arms",
+                        pair: "Triset B1 (Biceps)",
+                        targetReps: "10–12 reps",
+                        technique: "Target: 10–12 reps • Shoulder extended stretch • Last set: +3 partials • 30s → B2",
+                        restSec: 30,
+                        sets: [{ weight: 0, reps: 10 }, { weight: 0, reps: 10 }]
+                    },
+                    {
+                        name: "High Cable Overhead Tricep Extension",
+                        muscle: "Arms",
+                        pair: "Triset B2 (Triceps)",
+                        targetReps: "10–12 reps",
+                        technique: "Target: 10–12 reps • Full long-head stretch • Last set: +4 partials • 30s → B3",
+                        restSec: 30,
+                        sets: [{ weight: 0, reps: 10 }, { weight: 0, reps: 10 }]
+                    },
+                    {
+                        name: "Low Cable Lateral Raise",
+                        muscle: "Shoulders",
+                        pair: "Triset B3 (Delts)",
+                        targetReps: "12–15 reps",
+                        technique: "Target: 12–15 reps • 0–1 RIR • Last set: +4 lengthened partials • 60s → B1",
+                        restSec: 60,
+                        sets: [{ weight: 0, reps: 12 }, { weight: 0, reps: 12 }]
+                    }
+                ]
+            },
+            {
+                name: "Day 2: Full Body B (Posterior & Vertical)",
+                focus: "Antagonist Superset • Arm/Delt Triset • Direct Abs",
+                estDuration: 54,
+                exercises: [
+                    {
+                        name: "Barbell Romanian Deadlift",
+                        muscle: "Legs",
+                        pair: "Straight Sets",
+                        targetReps: "7–9 reps",
+                        technique: "Target: 7–9 reps • 3s eccentric to mid-shin • 1–2 RIR • Rest 2:00",
+                        restSec: 120,
+                        sets: [{ weight: 0, reps: 7 }, { weight: 0, reps: 7 }, { weight: 0, reps: 7 }]
+                    },
+                    {
+                        name: "Weighted Parallel Bar Dips",
+                        muscle: "Chest",
+                        pair: "Superset A1",
+                        targetReps: "8–10 reps",
+                        technique: "Target: 8–10 reps • Controlled deep stretch • 1 RIR • 60s → A2",
+                        restSec: 60,
+                        sets: [{ weight: 0, reps: 8 }, { weight: 0, reps: 8 }, { weight: 0, reps: 8 }]
+                    },
+                    {
+                        name: "High Pulley Lat Pulldown (Kneeling)",
+                        muscle: "Back",
+                        pair: "Superset A2",
+                        targetReps: "10–12 reps",
+                        technique: "Target: 10–12 reps • Full overhead stretch • Last set: +3 partials • 75s → A1",
+                        restSec: 75,
+                        sets: [{ weight: 0, reps: 10 }, { weight: 0, reps: 10 }, { weight: 0, reps: 10 }]
+                    },
+                    {
+                        name: "Dip Bar Hanging Knee/Leg Raise",
+                        muscle: "Core",
+                        pair: "Core Focus",
+                        targetReps: "12–15 reps",
+                        technique: "Target: 12–15 reps • Curl pelvis upward • 3s lower • 0–1 RIR • Rest 60s",
+                        restSec: 60,
+                        sets: [{ weight: 0, reps: 12 }, { weight: 0, reps: 12 }]
+                    },
+                    {
+                        name: "Incline Dumbbell Curl",
+                        muscle: "Arms",
+                        pair: "Triset B1 (Biceps)",
+                        targetReps: "10–12 reps",
+                        technique: "Target: 10–12 reps • Stretched bicep bias • Last set: +3 partials • 30s → B2",
+                        restSec: 30,
+                        sets: [{ weight: 0, reps: 10 }, { weight: 0, reps: 10 }]
+                    },
+                    {
+                        name: "High Cable Tricep Pushdown",
+                        muscle: "Arms",
+                        pair: "Triset B2 (Triceps)",
+                        targetReps: "12–15 reps",
+                        technique: "Target: 12–15 reps • Lock elbows • Last set: +4 partials • 30s → B3",
+                        restSec: 30,
+                        sets: [{ weight: 0, reps: 12 }, { weight: 0, reps: 12 }]
+                    },
+                    {
+                        name: "Incline Bench Rear Delt Fly",
+                        muscle: "Shoulders",
+                        pair: "Triset B3 (Delts)",
+                        targetReps: "12–15 reps",
+                        technique: "Target: 12–15 reps • Sweep wide • Last set: +4 lengthened partials • 60s → B1",
+                        restSec: 60,
+                        sets: [{ weight: 0, reps: 12 }, { weight: 0, reps: 12 }]
+                    }
+                ]
+            },
+            {
+                name: "Day 3: Full Body C (Unilateral & Density)",
+                focus: "Antagonist Superset • Arm/Delt Triset • Anti-Rotation Core",
+                estDuration: 54,
+                exercises: [
+                    {
+                        name: "Dumbbell Bulgarian Split Squat",
+                        muscle: "Legs",
+                        pair: "Straight Sets",
+                        targetReps: "8–10 reps",
+                        technique: "Target: 8–10 reps/leg • Deep hip/knee flexion • 1–2 RIR • Rest 2:00",
+                        restSec: 120,
+                        sets: [{ weight: 0, reps: 8 }, { weight: 0, reps: 8 }, { weight: 0, reps: 8 }]
+                    },
+                    {
+                        name: "Barbell Bench Press",
+                        muscle: "Chest",
+                        pair: "Superset A1",
+                        targetReps: "6–8 reps",
+                        technique: "Target: 6–8 reps • 1s chest pause • 1–2 RIR • 60s → A2",
+                        restSec: 60,
+                        sets: [{ weight: 0, reps: 6 }, { weight: 0, reps: 6 }, { weight: 0, reps: 6 }]
+                    },
+                    {
+                        name: "Low Pulley Seated Cable Row",
+                        muscle: "Back",
+                        pair: "Superset A2",
+                        targetReps: "10–12 reps",
+                        technique: "Target: 10–12 reps • Full scapular protraction • Last set: +3 partials • 75s → A1",
+                        restSec: 75,
+                        sets: [{ weight: 0, reps: 10 }, { weight: 0, reps: 10 }, { weight: 0, reps: 10 }]
+                    },
+                    {
+                        name: "Barbell Ab Rollout",
+                        muscle: "Core",
+                        pair: "Core Focus",
+                        targetReps: "10–12 reps",
+                        technique: "Target: 10–12 reps • Posterior pelvic tilt • Full stretch • 1 RIR • Rest 60s",
+                        restSec: 60,
+                        sets: [{ weight: 0, reps: 10 }, { weight: 0, reps: 10 }]
+                    },
+                    {
+                        name: "Dumbbell Hammer Curl",
+                        muscle: "Arms",
+                        pair: "Triset B1 (Biceps)",
+                        targetReps: "10–12 reps",
+                        technique: "Target: 10–12 reps • Brachialis/forearm bias • Last set: +3 partials • 30s → B2",
+                        restSec: 30,
+                        sets: [{ weight: 0, reps: 10 }, { weight: 0, reps: 10 }]
+                    },
+                    {
+                        name: "Dumbbell Skullcrushers",
+                        muscle: "Arms",
+                        pair: "Triset B2 (Triceps)",
+                        targetReps: "10–12 reps",
+                        technique: "Target: 10–12 reps • Deep behind-head stretch • Last set: +3 partials • 30s → B3",
+                        restSec: 30,
+                        sets: [{ weight: 0, reps: 10 }, { weight: 0, reps: 10 }]
+                    },
+                    {
+                        name: "High Cable Face Pulls",
+                        muscle: "Shoulders",
+                        pair: "Triset B3 (Delts)",
+                        targetReps: "12–15 reps",
+                        technique: "Target: 12–15 reps • External rotation • Last set: +4 partials • 60s → B1",
+                        restSec: 60,
+                        sets: [{ weight: 0, reps: 12 }, { weight: 0, reps: 12 }]
+                    }
+                ]
+            }
+        ];
+
+        // --- 3. STATE MANAGEMENT ---
+        let state = {
+            unit: 'kg',
+            theme: 'dark',
+            activeWorkout: [],
+            history: [],
+            muscleFilter: 'All'
+        };
+
+        let deferredInstallPrompt = null;
+
+        // Timer States
+        let timerInterval = null;
+        let timerSeconds = 90;
+        let timerRunning = false;
+
+        let sessionClockInterval = null;
+        let sessionSecondsRemaining = 3600;
+        let sessionClockRunning = false;
+
+        let focusDndActive = false;
+        let wakeLockSentinel = null;
+
+        // --- 4. INITIALIZATION & CLEAN SLATE DATA ---
+        function generateDefaultHistory() {
+            return [];
+        }
+
+        function getSuggestedDayIndex() {
+            if (!state.history || state.history.length === 0) return 0;
+            const lastTitle = state.history[0].title || "";
+            if (lastTitle.includes("Day 1")) return 1;
+            if (lastTitle.includes("Day 2")) return 2;
+            return 0;
+        }
+
+        function loadState() {
+            try {
+                // Fresh v2 storage key so old pre-populated demo weights & PBs are wiped clean
+                const saved = localStorage.getItem('optimus_tracker_v2');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state = { ...state, ...parsed };
+                } else {
+                    localStorage.removeItem('optimus_tracker_v1');
+                    state.history = [];
+                }
+
+                // Auto-load next scheduled day in the 3-day rotation if no active session is saved
+                if (!state.activeWorkout || state.activeWorkout.length === 0) {
+                    const nextIdx = getSuggestedDayIndex();
+                    applyTemplate(nextIdx, true);
+                } else {
+                    const activeTitle = document.getElementById('workout-title').value || "";
+                    const idx = activeTitle.includes("Day 2") ? 1 : activeTitle.includes("Day 3") ? 2 : 0;
+                    updateQuickTemplateHighlight(idx);
+                }
+            } catch (e) {
+                console.error("Failed to load state:", e);
+                state.history = [];
+                applyTemplate(0, true);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('optimus_tracker_v2', JSON.stringify({
+                    unit: state.unit,
+                    theme: state.theme,
+                    activeWorkout: state.activeWorkout,
+                    history: state.history
+                }));
+            } catch (e) {
+                console.error("Failed to save state:", e);
+            }
+        }
+
+        // --- 5. FORMATTING & CONVERSION HELPERS ---
+        function formatWeight(kgVal) {
+            if (state.unit === 'kg') return Math.round(kgVal * 10) / 10;
+            return Math.round(kgVal * 2.20462 * 10) / 10;
+        }
+
+        function toKg(displayVal) {
+            if (state.unit === 'kg') return parseFloat(displayVal) || 0;
+            return (parseFloat(displayVal) || 0) / 2.20462;
+        }
+
+        function calcEpley1RM(weightKg, reps) {
+            if (reps <= 1) return weightKg;
+            return weightKg * (1 + reps / 30);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+            }, 2800);
+        }
+
+        // --- 6. NAVIGATION, THEME & PWA INSTALL ---
+        function switchTab(tabName) {
+            ['dashboard', 'logger', 'history', 'tools'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                const deskBtn = document.getElementById(`nav-${t}`);
+                if (deskBtn) deskBtn.classList.remove('tab-active', 'text-white');
+                if (deskBtn) deskBtn.classList.add('text-slate-600', 'dark:text-slate-300');
+
+                const mobBtn = document.getElementById(`m-nav-${t}`);
+                if (mobBtn) mobBtn.classList.remove('text-brand-600', 'dark:text-brand-400');
+                if (mobBtn) mobBtn.classList.add('text-slate-500', 'dark:text-slate-400');
+            });
+
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            const activeDesk = document.getElementById(`nav-${tabName}`);
+            if (activeDesk) {
+                activeDesk.classList.add('tab-active');
+                activeDesk.classList.remove('text-slate-600', 'dark:text-slate-300');
+            }
+            const activeMob = document.getElementById(`m-nav-${tabName}`);
+            if (activeMob) {
+                activeMob.classList.add('text-brand-600', 'dark:text-brand-400');
+                activeMob.classList.remove('text-slate-500', 'dark:text-slate-400');
+            }
+
+            if (tabName === 'dashboard') {
+                renderDashboard();
+            } else if (tabName === 'history') {
+                renderHistory();
+            } else if (tabName === 'tools') {
+                calculate1RM();
+                calculatePlates();
+            }
+            lucide.createIcons();
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                state.theme = 'light';
+            } else {
+                html.classList.add('dark');
+                state.theme = 'dark';
+            }
+            saveState();
+            if (!document.getElementById('tab-dashboard').classList.contains('hidden')) {
+                renderCharts();
+            }
+        }
+
+        function toggleUnit() {
+            state.unit = state.unit === 'kg' ? 'lbs' : 'kg';
+            document.getElementById('unit-toggle').textContent = state.unit.toUpperCase();
+            document.querySelectorAll('.unit-label').forEach(el => el.textContent = state.unit);
+            saveState();
+            renderActiveWorkout();
+            renderDashboard();
+            renderHistory();
+            calculate1RM();
+            calculatePlates();
+            showToast(`Switched units to ${state.unit.toUpperCase()}`);
+        }
+
+        function handleInstallClick() {
+            if (deferredInstallPrompt) {
+                triggerNativeInstall();
+            } else {
+                openInstallModal();
+            }
+        }
+
+        function openInstallModal() {
+            document.getElementById('install-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeInstallModal() {
+            document.getElementById('install-modal').classList.add('hidden');
+        }
+
+        async function copyAppCode() {
+            try {
+                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                await navigator.clipboard.writeText(htmlContent);
+                showToast("Copied full Optimus app code to clipboard!");
+            } catch (e) {
+                // Fallback textarea copy for restricted webviews
+                const ta = document.createElement('textarea');
+                ta.value = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+                showToast("Copied full Optimus app code!");
+            }
+        }
+
+        function downloadAppHtml() {
+            try {
+                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'optimus.html';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+                showToast("Saved optimus.html");
+            } catch (e) {
+                showToast("Use 'Copy Full Code' if preview blocks downloads");
+            }
+        }
+
+        function registerOfflineServiceWorker() {
+            try {
+                if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                    const swCode = `
+                        const CACHE_NAME = 'optimus-pwa-v1';
+                        self.addEventListener('install', (event) => {
+                            self.skipWaiting();
+                            event.waitUntil(
+                                caches.open(CACHE_NAME).then((cache) => cache.addAll([self.location.href]).catch(() => {}))
+                            );
+                        });
+                        self.addEventListener('activate', (event) => {
+                            event.waitUntil(self.clients.claim());
+                        });
+                        self.addEventListener('fetch', (event) => {
+                            if (event.request.method !== 'GET') return;
+                            event.respondWith(
+                                caches.match(event.request).then((cached) => {
+                                    const fetched = fetch(event.request).then((res) => {
+                                        if (res && res.status === 200) {
+                                            const copy = res.clone();
+                                            caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+                                        }
+                                        return res;
+                                    }).catch(() => cached);
+                                    return cached || fetched;
+                                })
+                            );
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                }
+            } catch (e) {
+                console.warn("SW registration skipped:", e);
+            }
+        }
+
+        function initHomeScreenAssets() {
+            try {
+                // Render high-res 512x512 PNG double-ring glowing 'O' + barbell icon for Samsung S24 Android & iOS
+                const canvas = document.createElement('canvas');
+                canvas.width = 512;
+                canvas.height = 512;
+                const ctx = canvas.getContext('2d');
+
+                // Deep obsidian-navy radial background
+                const bgGrad = ctx.createRadialGradient(256, 230, 30, 256, 256, 360);
+                bgGrad.addColorStop(0, '#132044');
+                bgGrad.addColorStop(0.65, '#090e1f');
+                bgGrad.addColorStop(1, '#04060d');
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, 512, 512);
+
+                // Neon cyan-to-violet gradient
+                const neonGrad = ctx.createLinearGradient(80, 80, 432, 432);
+                neonGrad.addColorStop(0, '#00f0ff');
+                neonGrad.addColorStop(0.5, '#6366f1');
+                neonGrad.addColorStop(1, '#a855f7');
+
+                // Outer glowing double halo rings
+                ctx.save();
+                ctx.shadowColor = '#00f0ff';
+                ctx.shadowBlur = 24;
+                ctx.strokeStyle = neonGrad;
+                ctx.lineWidth = 11;
+                ctx.beginPath();
+                ctx.arc(256, 256, 194, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.shadowColor = '#a855f7';
+                ctx.shadowBlur = 16;
+                ctx.lineWidth = 4.5;
+                ctx.beginPath();
+                ctx.arc(256, 256, 174, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+
+                // Center pill-shaped 'O' emblem
+                ctx.save();
+                ctx.shadowColor = '#00f0ff';
+                ctx.shadowBlur = 18;
+                ctx.strokeStyle = neonGrad;
+                ctx.lineWidth = 20;
+                ctx.beginPath();
+                ctx.roundRect(220, 196, 72, 120, 36);
+                ctx.stroke();
+                ctx.restore();
+
+                // Barbell shafts (left & right of 'O')
+                ctx.fillStyle = neonGrad;
+                ctx.beginPath();
+                ctx.roundRect(144, 246, 62, 20, 8);
+                ctx.roundRect(306, 246, 62, 20, 8);
+                ctx.fill();
+
+                // Triple Olympic plates on each side
+                ctx.save();
+                ctx.shadowColor = '#00f0ff';
+                ctx.shadowBlur = 12;
+                // Left plates
+                ctx.fillStyle = '#00f0ff';
+                ctx.beginPath();
+                ctx.roundRect(126, 210, 15, 92, 6);
+                ctx.fill();
+
+                ctx.fillStyle = '#818cf8';
+                ctx.beginPath();
+                ctx.roundRect(105, 222, 14, 68, 5);
+                ctx.fill();
+
+                ctx.fillStyle = '#a855f7';
+                ctx.beginPath();
+                ctx.roundRect(87, 234, 11, 44, 4);
+                ctx.fill();
+
+                // Right plates
+                ctx.fillStyle = '#a855f7';
+                ctx.beginPath();
+                ctx.roundRect(371, 210, 15, 92, 6);
+                ctx.fill();
+
+                ctx.fillStyle = '#818cf8';
+                ctx.beginPath();
+                ctx.roundRect(393, 222, 14, 68, 5);
+                ctx.fill();
+
+                ctx.fillStyle = '#00f0ff';
+                ctx.beginPath();
+                ctx.roundRect(414, 234, 11, 44, 4);
+                ctx.fill();
+                ctx.restore();
+
+                const pngDataUrl = canvas.toDataURL('image/png');
+
+                // Inject into apple-touch-icon & modal preview
+                const appleIcon = document.getElementById('apple-touch-icon-link');
+                if (appleIcon) appleIcon.href = pngDataUrl;
+
+                const previewImg = document.getElementById('homescreen-icon-preview');
+                if (previewImg) previewImg.src = pngDataUrl;
+
+                // Build dynamic Web App Manifest with Home Screen long-press shortcuts (Day 1, Day 2, Day 3)
+                const baseUrl = window.location.href.split('#')[0].split('?')[0];
+                const manifest = {
+                    name: "OPTIMUS — 3-Day Full Body Tracker",
+                    short_name: "Optimus",
+                    description: "Science-backed 3x/week Full Body hypertrophy tracker capped at 60 minutes.",
+                    start_url: baseUrl,
+                    scope: baseUrl,
+                    display: "standalone",
+                    orientation: "portrait",
+                    background_color: "#070913",
+                    theme_color: "#070913",
+                    categories: ["health", "fitness", "sports"],
+                    icons: [
+                        { src: pngDataUrl, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+                        { src: pngDataUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+                    ],
+                    shortcuts: [
+                        {
+                            name: "Day 1: Full Body A",
+                            short_name: "Day 1",
+                            description: "Launch Day 1 Full Body A in Focus Mode",
+                            url: `${baseUrl}?day=1`,
+                            icons: [{ src: pngDataUrl, sizes: "192x192", type: "image/png" }]
+                        },
+                        {
+                            name: "Day 2: Full Body B",
+                            short_name: "Day 2",
+                            description: "Launch Day 2 Full Body B in Focus Mode",
+                            url: `${baseUrl}?day=2`,
+                            icons: [{ src: pngDataUrl, sizes: "192x192", type: "image/png" }]
+                        },
+                        {
+                            name: "Day 3: Full Body C",
+                            short_name: "Day 3",
+                            description: "Launch Day 3 Full Body C in Focus Mode",
+                            url: `${baseUrl}?day=3`,
+                            icons: [{ src: pngDataUrl, sizes: "192x192", type: "image/png" }]
+                        }
+                    ]
+                };
+
+                const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const manifestLink = document.getElementById('web-manifest-link');
+                if (manifestLink) manifestLink.href = manifestUrl;
+
+                registerOfflineServiceWorker();
+            } catch (e) {
+                console.warn("PWA asset setup skipped:", e);
+            }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const btn = document.getElementById('native-install-btn');
+            if (btn) btn.classList.remove('hidden');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            showToast("Optimus installed to your Samsung S24!");
+        });
+
+        async function triggerNativeInstall() {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            const btn = document.getElementById('native-install-btn');
+            if (btn) btn.classList.add('hidden');
+            closeInstallModal();
+        }
+
+        // --- 7. WORKOUT LOGGER & 3-DAY TEMPLATE SELECTOR ---
+        function updateQuickTemplateHighlight(activeIndex) {
+            const nextIdx = getSuggestedDayIndex();
+            const badge = document.getElementById('next-up-badge');
+            if (badge) {
+                badge.textContent = `NEXT IN ROTATION: DAY ${nextIdx + 1}`;
+            }
+
+            const activeStyles = [
+                'quick-tpl-btn p-3 rounded-2xl border-2 border-cyan-400 bg-cyan-50/70 dark:bg-cyan-500/15 text-left transition-all active:scale-[0.98] cyber-glow-cyan',
+                'quick-tpl-btn p-3 rounded-2xl border-2 border-purple-400 bg-purple-50/70 dark:bg-purple-500/15 text-left transition-all active:scale-[0.98] cyber-glow-purple',
+                'quick-tpl-btn p-3 rounded-2xl border-2 border-fuchsia-400 bg-fuchsia-50/70 dark:bg-fuchsia-500/15 text-left transition-all active:scale-[0.98]'
+            ];
+
+            document.querySelectorAll('.quick-tpl-btn').forEach((btn, i) => {
+                if (i === activeIndex) {
+                    btn.className = activeStyles[i] || activeStyles[0];
+                } else {
+                    btn.className = 'quick-tpl-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131933]/75 hover:border-cyan-400/60 text-left transition-all active:scale-[0.98]';
+                }
+            });
+        }
+
+        function applyTemplate(index, silent = false) {
+            const tpl = WORKOUT_TEMPLATES[index];
+            if (!tpl) return;
+            document.getElementById('workout-title').value = tpl.name;
+            state.activeWorkout = tpl.exercises.map((ex, idx) => ({
+                id: Date.now() + idx,
+                name: ex.name,
+                muscle: ex.muscle,
+                pair: ex.pair || '',
+                targetReps: ex.targetReps || '',
+                technique: ex.technique || '',
+                restSec: ex.restSec || 90,
+                sets: ex.sets.map(s => ({ weight: s.weight, reps: s.reps, completed: false }))
+            }));
+
+            updateQuickTemplateHighlight(index);
+            renderActiveWorkout();
+            if (!silent) {
+                showToast(`Loaded "${tpl.name}" (~${tpl.estDuration}m)`);
+            }
+        }
+
+        function selectDayFullScreen(index) {
+            applyTemplate(index, false);
+            enterFullScreenDay();
+        }
+
+        function enterFullScreenDay() {
+            const wrapper = document.getElementById('active-session-wrapper');
+            const bar = document.getElementById('fullscreen-day-bar');
+            const restBar = document.getElementById('rest-timer-bar');
+            if (wrapper) {
+                wrapper.className = 'fixed inset-0 z-50 bg-slate-50 dark:bg-[#070913] overflow-y-auto px-4 sm:px-6 pb-28 space-y-4 !mt-0';
+                wrapper.scrollTop = 0;
+            }
+            if (bar) bar.classList.remove('hidden');
+            if (restBar) {
+                restBar.classList.remove('bottom-20');
+                restBar.classList.add('bottom-5');
+            }
+            document.body.classList.add('overflow-hidden');
+            lucide.createIcons();
+        }
+
+        function exitFullScreenDay() {
+            const wrapper = document.getElementById('active-session-wrapper');
+            const bar = document.getElementById('fullscreen-day-bar');
+            const restBar = document.getElementById('rest-timer-bar');
+            if (wrapper) {
+                wrapper.className = 'space-y-5';
+            }
+            if (bar) bar.classList.add('hidden');
+            if (restBar) {
+                restBar.classList.remove('bottom-5');
+                restBar.classList.add('bottom-20');
+            }
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function exitFullScreenToDashboard() {
+            exitFullScreenDay();
+            switchTab('dashboard');
+        }
+
+        async function toggleFocusDND() {
+            focusDndActive = !focusDndActive;
+            const btn = document.getElementById('focus-dnd-btn');
+            const label = document.getElementById('focus-dnd-label');
+            const icon = document.getElementById('focus-dnd-icon');
+
+            if (focusDndActive) {
+                // Keep screen awake during workout via Screen Wake Lock API
+                try {
+                    if ('wakeLock' in navigator) {
+                        wakeLockSentinel = await navigator.wakeLock.request('screen');
+                    }
+                } catch (e) {
+                    console.warn('Wake Lock unavailable:', e);
+                }
+
+                if (btn) {
+                    btn.className = 'w-full h-11 px-2.5 rounded-xl bg-purple-600 text-white border border-purple-400 shadow-md shadow-purple-500/30 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 text-center transition active:scale-[0.98]';
+                }
+                if (label) label.textContent = 'Focus Mode';
+                if (icon) {
+                    icon.setAttribute('data-lucide', 'bell-off');
+                    icon.classList.remove('text-purple-400');
+                    icon.classList.add('text-white');
+                }
+                showToast('Focus Mode ON • Screen awake (Swipe down for phone DND)');
+            } else {
+                if (wakeLockSentinel) {
+                    try {
+                        await wakeLockSentinel.release();
+                    } catch (e) {}
+                    wakeLockSentinel = null;
+                }
+
+                if (btn) {
+                    btn.className = 'w-full h-11 px-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 text-purple-600 dark:text-purple-300 border border-purple-500/30 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 text-center transition active:scale-[0.98]';
+                }
+                if (label) label.textContent = 'Focus Mode';
+                if (icon) {
+                    icon.setAttribute('data-lucide', 'moon');
+                    icon.classList.remove('text-white');
+                    icon.classList.add('text-purple-400');
+                }
+                showToast('Focus Mode OFF');
+            }
+            lucide.createIcons();
+        }
+
+        function renderActiveWorkout() {
+            const container = document.getElementById('active-exercises-list');
+            const emptyState = document.getElementById('empty-workout-state');
+
+            if (state.activeWorkout.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                updateLiveMetrics();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            container.innerHTML = state.activeWorkout.map((ex, exIndex) => {
+                let badgeClass = 'bg-slate-100 dark:bg-[#131933] text-slate-500 dark:text-slate-400';
+                if (ex.pair.includes('Superset')) badgeClass = 'bg-purple-500/15 text-purple-600 dark:text-purple-300 border border-purple-500/25';
+                else if (ex.pair.includes('Triset')) badgeClass = 'bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-300 border border-fuchsia-500/25';
+                else if (ex.pair.includes('Core')) badgeClass = 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/25';
+
+                const pairBadge = ex.pair
+                    ? `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${badgeClass}">${ex.pair}</span>`
+                    : '';
+
+                const targetRepsBadge = ex.targetReps
+                    ? `<span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/25">Target: ${ex.targetReps}</span>`
+                    : '';
+
+                const techniqueLine = ex.technique
+                    ? `<p class="text-[11px] font-medium text-cyan-600 dark:text-cyan-300/90 mt-1 flex items-center gap-1"><i data-lucide="sparkles" class="w-3 h-3 text-purple-400 shrink-0"></i> ${ex.technique}</p>`
+                    : '';
+
+                return `
+                <div class="bg-white dark:bg-[#0d1122] rounded-3xl border border-slate-200 dark:border-cyan-500/20 p-4 sm:p-5 shadow-sm">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300">${ex.muscle}</span>
+                                ${pairBadge}
+                                ${targetRepsBadge}
+                            </div>
+                            <h3 class="font-bold text-base sm:text-lg leading-tight">${ex.name}</h3>
+                            ${techniqueLine}
+                        </div>
+                        <button onclick="removeExercise(${exIndex})" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition shrink-0" title="Remove Exercise">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Set Table Header -->
+                    <div class="grid grid-cols-10 gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2 pb-2">
+                        <div class="col-span-2">Set</div>
+                        <div class="col-span-3 text-center">Weight (${state.unit})</div>
+                        <div class="col-span-3 text-center">Reps</div>
+                        <div class="col-span-2 text-center">Done</div>
+                    </div>
+
+                    <!-- Sets Rows -->
+                    <div class="space-y-2">
+                        ${ex.sets.map((set, setIndex) => {
+                            const isLastSetWithPartials = setIndex === ex.sets.length - 1 && ex.technique && ex.technique.toLowerCase().includes('partials');
+                            return `
+                            <div class="grid grid-cols-10 gap-2 items-center p-1.5 rounded-2xl transition ${set.completed ? 'bg-gradient-to-r from-cyan-500/15 to-purple-500/15 border border-cyan-400/40' : 'bg-slate-50 dark:bg-[#131933]/80'}">
+                                <div class="col-span-2 flex items-center gap-1.5 pl-1">
+                                    <span class="font-mono font-bold text-xs ${set.completed ? 'text-cyan-400' : 'text-slate-500'}">${setIndex + 1}</span>
+                                    ${isLastSetWithPartials ? `<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-600 dark:text-purple-300" title="Perform lengthened partials after concentric failure">+Partials</span>` : ''}
+                                </div>
+                                <div class="col-span-3">
+                                    <input type="number" step="0.5" value="${formatWeight(set.weight)}" onchange="updateSet(${exIndex}, ${setIndex}, 'weight', this.value)" class="w-full text-center font-mono font-bold text-sm py-1.5 rounded-xl bg-white dark:bg-[#090d1a] border border-slate-200 dark:border-cyan-500/20 focus:outline-none focus:border-cyan-400">
+                                </div>
+                                <div class="col-span-3">
+                                    <input type="number" value="${set.reps}" onchange="updateSet(${exIndex}, ${setIndex}, 'reps', this.value)" class="w-full text-center font-mono font-bold text-sm py-1.5 rounded-xl bg-white dark:bg-[#090d1a] border border-slate-200 dark:border-cyan-500/20 focus:outline-none focus:border-cyan-400">
+                                </div>
+                                <div class="col-span-2 flex justify-center">
+                                    <button onclick="toggleSetComplete(${exIndex}, ${setIndex})" class="w-8 h-8 rounded-xl flex items-center justify-center transition ${set.completed ? 'bg-gradient-to-br from-cyan-400 to-purple-600 text-white shadow-md shadow-cyan-500/30' : 'bg-white dark:bg-[#0d1122] text-slate-400 hover:text-cyan-400 border border-slate-200 dark:border-cyan-500/25'}">
+                                        <i data-lucide="check" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `}).join('')}
+                    </div>
+
+                    <div class="mt-3 flex items-center justify-between">
+                        <button onclick="addSet(${exIndex})" class="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 py-1">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Set
+                        </button>
+                        ${ex.sets.length > 1 ? `
+                        <button onclick="removeLastSet(${exIndex})" class="text-xs font-semibold text-slate-400 hover:text-rose-500 py-1">
+                            Remove Set
+                        </button>` : ''}
+                    </div>
+                </div>
+            `}).join('');
+
+            updateLiveMetrics();
+            saveState();
+            lucide.createIcons();
+        }
+
+        function updateLiveMetrics() {
+            let totalSets = 0;
+            let completedSets = 0;
+            let volumeKg = 0;
+
+            state.activeWorkout.forEach(ex => {
+                ex.sets.forEach(s => {
+                    totalSets++;
+                    if (s.completed) {
+                        completedSets++;
+                        volumeKg += (s.weight * s.reps);
+                    }
+                });
+            });
+
+            // Update Cyberpunk Gradient Progress Bar
+            const pct = totalSets === 0 ? 0 : Math.round((completedSets / totalSets) * 100);
+            const progBar = document.getElementById('session-progress-bar');
+            if (progBar) progBar.style.width = `${pct}%`;
+
+            // Estimate duration accounting for supersets & trisets (~3.15 mins per working set)
+            const estMinutes = totalSets === 0 ? 0 : Math.round(totalSets * 3.15);
+            const estEl = document.getElementById('live-est-duration');
+            estEl.textContent = `~${estMinutes} min`;
+            if (estMinutes > 60) {
+                estEl.className = "font-mono font-bold text-lg text-rose-500 mt-0.5";
+            } else {
+                estEl.className = "font-mono font-bold text-lg text-slate-800 dark:text-purple-300 mt-0.5";
+            }
+
+            document.getElementById('live-sets-count').textContent = `${completedSets} / ${totalSets}`;
+            document.getElementById('live-volume-count').innerHTML = `${Math.round(formatWeight(volumeKg)).toLocaleString()} <span class="unit-label text-xs font-normal text-slate-400">${state.unit}</span>`;
+        }
+
+        function addSet(exIndex) {
+            const sets = state.activeWorkout[exIndex].sets;
+            const prev = sets[sets.length - 1] || { weight: 0, reps: 10 };
+            sets.push({ weight: prev.weight, reps: prev.reps, completed: false });
+            renderActiveWorkout();
+        }
+
+        function removeLastSet(exIndex) {
+            if (state.activeWorkout[exIndex].sets.length > 1) {
+                state.activeWorkout[exIndex].sets.pop();
+                renderActiveWorkout();
+            }
+        }
+
+        function removeExercise(exIndex) {
+            state.activeWorkout.splice(exIndex, 1);
+            renderActiveWorkout();
+        }
+
+        function updateSet(exIndex, setIndex, field, val) {
+            if (field === 'weight') {
+                state.activeWorkout[exIndex].sets[setIndex].weight = toKg(val);
+            } else if (field === 'reps') {
+                state.activeWorkout[exIndex].sets[setIndex].reps = parseInt(val) || 0;
+            }
+            updateLiveMetrics();
+            saveState();
+        }
+
+        function toggleSetComplete(exIndex, setIndex) {
+            const ex = state.activeWorkout[exIndex];
+            const set = ex.sets[setIndex];
+            set.completed = !set.completed;
+
+            if (set.completed) {
+                // Start 60-min session countdown automatically on first set
+                if (!sessionClockRunning && sessionSecondsRemaining === 3600) {
+                    toggleSessionClock();
+                }
+                // Show & auto-start rest timer tailored to straight, superset, or triset pacing
+                const restDuration = ex.restSec || (ex.pair && ex.pair.includes('Triset') ? 30 : ex.pair && ex.pair.includes('Superset') ? 60 : 120);
+                showRestTimer();
+                setTimer(restDuration);
+                if (!timerRunning) startStopTimer();
+            }
+            renderActiveWorkout();
+        }
+
+        function finishWorkout() {
+            const completedExercises = state.activeWorkout.map(ex => ({
+                name: ex.name,
+                muscle: ex.muscle,
+                sets: ex.sets.filter(s => s.completed)
+            })).filter(ex => ex.sets.length > 0);
+
+            if (completedExercises.length === 0) {
+                showToast("Complete at least one set before finishing!");
+                return;
+            }
+
+            const elapsedMins = Math.max(25, Math.min(60, Math.round((3600 - sessionSecondsRemaining) / 60) || 48));
+
+            const newSession = {
+                id: Date.now(),
+                title: document.getElementById('workout-title').value || "Full Body Session",
+                date: new Date().toISOString(),
+                duration: elapsedMins,
+                exercises: completedExercises
+            };
+
+            state.history.unshift(newSession);
+            // Reset 60-min clock, hide rest timer, and automatically queue up the next day in the 3-day rotation
+            if (sessionClockRunning) toggleSessionClock();
+            sessionSecondsRemaining = 3600;
+            updateSessionClockDisplay();
+            dismissTimer();
+
+            const nextIdx = getSuggestedDayIndex();
+            applyTemplate(nextIdx, true);
+            exitFullScreenDay();
+
+            saveState();
+            showToast(`Session saved! Next up: Day ${nextIdx + 1}`);
+            switchTab('dashboard');
+        }
+
+        // --- 8. 60-MIN SESSION CAP CLOCK ---
+        function toggleSessionClock() {
+            const btn = document.getElementById('session-clock-btn');
+            if (sessionClockRunning) {
+                clearInterval(sessionClockInterval);
+                sessionClockRunning = false;
+                btn.textContent = "Resume";
+            } else {
+                sessionClockRunning = true;
+                btn.textContent = "Pause";
+                sessionClockInterval = setInterval(() => {
+                    if (sessionSecondsRemaining > 0) {
+                        sessionSecondsRemaining--;
+                        updateSessionClockDisplay();
+                    } else {
+                        clearInterval(sessionClockInterval);
+                        sessionClockRunning = false;
+                        btn.textContent = "Done";
+                        playTimerChime();
+                        showToast("60-minute session cap reached!");
+                    }
+                }, 1000);
+            }
+        }
+
+        function updateSessionClockDisplay() {
+            const mins = Math.floor(sessionSecondsRemaining / 60);
+            const secs = sessionSecondsRemaining % 60;
+            const el = document.getElementById('session-clock');
+            el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            if (sessionSecondsRemaining <= 600) {
+                el.className = "font-mono font-bold text-lg text-amber-500";
+            } else {
+                el.className = "font-mono font-bold text-lg text-emerald-500";
+            }
+        }
+
+        // --- 9. EXERCISE LIBRARY MODAL ---
+        function openExerciseModal() {
+            document.getElementById('exercise-modal').classList.remove('hidden');
+            filterExercises();
+        }
+
+        function closeExerciseModal() {
+            document.getElementById('exercise-modal').classList.add('hidden');
+        }
+
+        function setMuscleFilter(muscle) {
+            state.muscleFilter = muscle;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                if (btn.textContent === muscle) {
+                    btn.className = 'filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-cyan-500 to-purple-600 text-white shrink-0';
+                } else {
+                    btn.className = 'filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#131933] text-slate-600 dark:text-slate-300 shrink-0';
+                }
+            });
+            filterExercises();
+        }
+
+        function filterExercises() {
+            const query = document.getElementById('exercise-search').value.toLowerCase();
+            const list = document.getElementById('exercise-library-list');
+
+            const filtered = EXERCISE_LIBRARY.filter(ex => {
+                const matchesMuscle = state.muscleFilter === 'All' || ex.muscle === state.muscleFilter;
+                const matchesQuery = ex.name.toLowerCase().includes(query) || ex.equipment.toLowerCase().includes(query);
+                return matchesMuscle && matchesQuery;
+            });
+
+            list.innerHTML = filtered.map(ex => `
+                <button onclick="addExerciseToWorkout('${ex.name.replace(/'/g, "\\'")}', '${ex.muscle}')" class="w-full p-3 rounded-2xl bg-slate-50 dark:bg-[#131933]/80 hover:bg-cyan-50 dark:hover:bg-cyan-500/15 border border-transparent hover:border-cyan-400/40 flex items-center justify-between text-left transition">
+                    <div>
+                        <div class="font-bold text-sm">${ex.name}</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400">${ex.muscle} • ${ex.equipment}</div>
+                    </div>
+                    <i data-lucide="plus-circle" class="w-5 h-5 text-cyan-400 shrink-0"></i>
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function addExerciseToWorkout(name, muscle) {
+            state.activeWorkout.push({
+                id: Date.now(),
+                name,
+                muscle,
+                pair: 'Added Set',
+                targetReps: '10–12 reps',
+                technique: 'Target: 10–12 reps • Controlled eccentric • 1 RIR',
+                restSec: 90,
+                sets: [
+                    { weight: 0, reps: 10, completed: false },
+                    { weight: 0, reps: 10, completed: false }
+                ]
+            });
+            closeExerciseModal();
+            renderActiveWorkout();
+            showToast(`Added ${name}`);
+        }
+
+        function addCustomExercise() {
+            const nameInput = document.getElementById('custom-exercise-name');
+            const muscle = document.getElementById('custom-exercise-muscle').value;
+            const name = nameInput.value.trim();
+            if (!name) return;
+            addExerciseToWorkout(name, muscle);
+            nameInput.value = '';
+        }
+
+        // --- 10. REST TIMER WITH TONE.JS AUDIO ---
+        function showRestTimer() {
+            const bar = document.getElementById('rest-timer-bar');
+            if (bar) bar.classList.remove('hidden');
+        }
+
+        function dismissTimer() {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            const bar = document.getElementById('rest-timer-bar');
+            if (bar) bar.classList.add('hidden');
+            const icon = document.getElementById('timer-icon');
+            if (icon) icon.setAttribute('data-lucide', 'play');
+            lucide.createIcons();
+        }
+
+        function startStopTimer() {
+            const icon = document.getElementById('timer-icon');
+            if (timerRunning) {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                icon.setAttribute('data-lucide', 'play');
+            } else {
+                if (timerSeconds <= 0) timerSeconds = 90;
+                showRestTimer();
+                timerRunning = true;
+                icon.setAttribute('data-lucide', 'pause');
+                timerInterval = setInterval(() => {
+                    timerSeconds--;
+                    updateTimerDisplay();
+                    if (timerSeconds <= 0) {
+                        clearInterval(timerInterval);
+                        timerRunning = false;
+                        playTimerChime();
+                        showToast("Rest complete! Next set.");
+                        dismissTimer();
+                    }
+                }, 1000);
+            }
+            lucide.createIcons();
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            timerSeconds = 90;
+            updateTimerDisplay();
+            document.getElementById('timer-icon').setAttribute('data-lucide', 'play');
+            lucide.createIcons();
+        }
+
+        function setTimer(sec) {
+            timerSeconds = sec;
+            updateTimerDisplay();
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60);
+            const secs = timerSeconds % 60;
+            document.getElementById('timer-display').textContent =
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        async function playTimerChime() {
+            try {
+                if (typeof Tone !== 'undefined') {
+                    await Tone.start();
+                    const synth = new Tone.Synth().toDestination();
+                    const now = Tone.now();
+                    synth.triggerAttackRelease("C5", "8n", now);
+                    synth.triggerAttackRelease("G5", "4n", now + 0.16);
+                }
+            } catch (e) {
+                console.warn("Audio chime blocked:", e);
+            }
+        }
+
+        // --- 11. DASHBOARD ANALYTICS & D3 CHARTS ---
+        function renderDashboard() {
+            let totalVolumeKg = 0;
+            let totalDuration = 0;
+            let best1RM = 0;
+            let best1RMLift = "No sessions logged yet";
+            const prMap = {};
+
+            state.history.forEach(session => {
+                totalDuration += (session.duration || 48);
+                session.exercises.forEach(ex => {
+                    ex.sets.forEach(s => {
+                        totalVolumeKg += (s.weight * s.reps);
+                        const est1RM = calcEpley1RM(s.weight, s.reps);
+                        if (est1RM > best1RM) {
+                            best1RM = est1RM;
+                            best1RMLift = ex.name;
+                        }
+                        if (s.weight > 0 && (!prMap[ex.name] || est1RM > prMap[ex.name].est1RM)) {
+                            prMap[ex.name] = {
+                                name: ex.name,
+                                weight: s.weight,
+                                reps: s.reps,
+                                est1RM: est1RM
+                            };
+                        }
+                    });
+                });
+            });
+
+            document.getElementById('kpi-volume').innerHTML = `${Math.round(formatWeight(totalVolumeKg)).toLocaleString()} <span class="text-sm font-normal text-slate-400 unit-label">${state.unit}</span>`;
+            document.getElementById('kpi-workouts').textContent = state.history.length;
+            const avgDur = state.history.length ? Math.round(totalDuration / state.history.length) : 0;
+            document.getElementById('kpi-avg-duration').textContent = state.history.length ? `Avg duration: ${avgDur} min` : 'Ready for Day 1';
+            document.getElementById('kpi-1rm').innerHTML = `${Math.round(formatWeight(best1RM))} <span class="text-sm font-normal text-slate-400 unit-label">${state.unit}</span>`;
+            document.getElementById('kpi-1rm-lift').textContent = best1RMLift;
+
+            // PR Leaderboard
+            const topPRs = Object.values(prMap).sort((a, b) => b.est1RM - a.est1RM).slice(0, 4);
+            document.getElementById('pr-list').innerHTML = topPRs.length
+                ? topPRs.map(pr => `
+                    <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-[#131933]/80 border border-transparent dark:border-cyan-500/15">
+                        <div>
+                            <div class="font-bold text-sm">${pr.name}</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Best Set: ${formatWeight(pr.weight)} ${state.unit} × ${pr.reps}</div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[10px] uppercase font-bold text-cyan-400 block">Est. 1RM</span>
+                            <span class="font-mono font-extrabold text-sm dark:text-purple-300">${Math.round(formatWeight(pr.est1RM))} ${state.unit}</span>
+                        </div>
+                    </div>
+                `).join('')
+                : `<div class="p-6 text-center text-xs text-slate-400 rounded-2xl bg-slate-50 dark:bg-[#131933]/60">Your Personal Records will automatically appear here after your first session.</div>`;
+
+            // Recent Workouts Mini
+            document.getElementById('recent-workouts-mini').innerHTML = state.history.length
+                ? state.history.slice(0, 3).map(w => {
+                    const vol = w.exercises.reduce((acc, ex) => acc + ex.sets.reduce((sAcc, s) => sAcc + s.weight * s.reps, 0), 0);
+                    return `
+                    <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-[#131933]/80 border border-transparent dark:border-purple-500/15">
+                        <div>
+                            <div class="font-bold text-sm">${w.title}</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">${new Date(w.date).toLocaleDateString()} • ${w.duration || 54} min</div>
+                        </div>
+                        <div class="font-mono font-bold text-sm text-cyan-500 dark:text-cyan-400">
+                            ${Math.round(formatWeight(vol)).toLocaleString()} ${state.unit}
+                        </div>
+                    </div>
+                `}).join('')
+                : `<div class="p-6 text-center text-xs text-slate-400 rounded-2xl bg-slate-50 dark:bg-[#131933]/60">No workouts logged yet. Complete Day 1 to start tracking!</div>`;
+
+            renderCharts();
+        }
+
+        function renderCharts() {
+            renderVolumeChart();
+            renderMuscleDonut();
+        }
+
+        function renderVolumeChart() {
+            const container = document.getElementById('volume-chart-container');
+            container.innerHTML = '';
+            const metric = document.getElementById('chart-metric-select').value;
+            const isDark = document.documentElement.classList.contains('dark');
+
+            const dataPoints = [...state.history].reverse().map(w => {
+                let val = 0;
+                if (metric === 'volume') {
+                    val = w.exercises.reduce((acc, ex) => acc + ex.sets.reduce((sAcc, s) => sAcc + s.weight * s.reps, 0), 0);
+                } else {
+                    w.exercises.forEach(ex => {
+                        if (ex.name === metric) {
+                            ex.sets.forEach(s => {
+                                const est = calcEpley1RM(s.weight, s.reps);
+                                if (est > val) val = est;
+                            });
+                        }
+                    });
+                }
+                return {
+                    date: new Date(w.date),
+                    value: formatWeight(val)
+                };
+            }).filter(d => d.value > 0);
+
+            if (dataPoints.length === 0) {
+                container.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-slate-400">No logged data for this lift yet.</div>`;
+                return;
+            }
+
+            const width = container.clientWidth || 500;
+            const height = container.clientHeight || 260;
+            const margin = { top: 20, right: 20, bottom: 30, left: 48 };
+            const innerW = width - margin.left - margin.right;
+            const innerH = height - margin.top - margin.bottom;
+
+            const svg = d3.select(container).append('svg')
+                .attr('width', width)
+                .attr('height', height);
+
+            const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+
+            const x = d3.scalePoint()
+                .domain(dataPoints.map((_, i) => i))
+                .range([0, innerW])
+                .padding(0.2);
+
+            const yMax = d3.max(dataPoints, d => d.value) * 1.12;
+            const y = d3.scaleLinear().domain([0, yMax]).range([innerH, 0]);
+
+            // Grid lines
+            g.append('g')
+                .call(d3.axisLeft(y).ticks(4).tickSize(-innerW))
+                .selectAll('line')
+                .attr('stroke', isDark ? '#1e293b' : '#e2e8f0')
+                .attr('stroke-dasharray', '3,3');
+
+            g.selectAll('.domain').remove();
+            g.selectAll('.tick text')
+                .attr('fill', isDark ? '#94a3b8' : '#64748b')
+                .style('font-size', '11px')
+                .style('font-family', 'JetBrains Mono, monospace');
+
+            // X-axis dates
+            const xAxis = d3.axisBottom(x).tickFormat(i => d3.timeFormat('%b %d')(dataPoints[i].date));
+            g.append('g')
+                .attr('transform', `translate(0,${innerH})`)
+                .call(xAxis)
+                .selectAll('text')
+                .attr('fill', isDark ? '#94a3b8' : '#64748b')
+                .style('font-size', '11px');
+
+            g.selectAll('.domain').remove();
+
+            // Cyberpunk Cyan-to-Purple Gradient Area & Stroke
+            const defs = svg.append('defs');
+            const grad = defs.append('linearGradient')
+                .attr('id', 'areaGrad')
+                .attr('x1', '0%').attr('y1', '0%')
+                .attr('x2', '0%').attr('y2', '100%');
+            grad.append('stop').attr('offset', '0%').attr('stop-color', '#00f0ff').attr('stop-opacity', 0.35);
+            grad.append('stop').attr('offset', '100%').attr('stop-color', '#a855f7').attr('stop-opacity', 0);
+
+            const lineGrad = defs.append('linearGradient')
+                .attr('id', 'lineGrad')
+                .attr('x1', '0%').attr('y1', '0%')
+                .attr('x2', '100%').attr('y2', '0%');
+            lineGrad.append('stop').attr('offset', '0%').attr('stop-color', '#00f0ff');
+            lineGrad.append('stop').attr('offset', '100%').attr('stop-color', '#a855f7');
+
+            const area = d3.area()
+                .x((_, i) => x(i))
+                .y0(innerH)
+                .y1(d => y(d.value))
+                .curve(d3.curveMonotoneX);
+
+            g.append('path')
+                .datum(dataPoints)
+                .attr('fill', 'url(#areaGrad)')
+                .attr('d', area);
+
+            // Line
+            const line = d3.line()
+                .x((_, i) => x(i))
+                .y(d => y(d.value))
+                .curve(d3.curveMonotoneX);
+
+            g.append('path')
+                .datum(dataPoints)
+                .attr('fill', 'none')
+                .attr('stroke', 'url(#lineGrad)')
+                .attr('stroke-width', 3)
+                .attr('d', line);
+
+            // Points
+            g.selectAll('circle')
+                .data(dataPoints)
+                .enter()
+                .append('circle')
+                .attr('cx', (_, i) => x(i))
+                .attr('cy', d => y(d.value))
+                .attr('r', 5)
+                .attr('fill', '#00f0ff')
+                .attr('stroke', isDark ? '#070913' : '#ffffff')
+                .attr('stroke-width', 2);
+        }
+
+        function renderMuscleDonut() {
+            const container = document.getElementById('muscle-chart-container');
+            const legend = document.getElementById('muscle-legend');
+            container.innerHTML = '';
+            legend.innerHTML = '';
+
+            const counts = {};
+            state.history.forEach(w => {
+                w.exercises.forEach(ex => {
+                    counts[ex.muscle] = (counts[ex.muscle] || 0) + ex.sets.length;
+                });
+            });
+
+            const entries = Object.entries(counts).map(([muscle, sets]) => ({ muscle, sets }));
+            if (entries.length === 0) {
+                container.innerHTML = `<div class="text-xs text-slate-400 text-center px-4">Complete your first session to see muscle distribution.</div>`;
+                return;
+            }
+
+            const totalSets = entries.reduce((sum, d) => sum + d.sets, 0);
+            const colors = ['#00f0ff', '#a855f7', '#6366f1', '#ec4899', '#22d3ee', '#818cf8'];
+
+            const width = 190;
+            const height = 190;
+            const radius = Math.min(width, height) / 2;
+
+            const svg = d3.select(container).append('svg')
+                .attr('width', width)
+                .attr('height', height)
+                .append('g')
+                .attr('transform', `translate(${width / 2},${height / 2})`);
+
+            const pie = d3.pie().value(d => d.sets).sort(null);
+            const arc = d3.arc().innerRadius(radius * 0.62).outerRadius(radius * 0.94);
+
+            svg.selectAll('path')
+                .data(pie(entries))
+                .enter()
+                .append('path')
+                .attr('d', arc)
+                .attr('fill', (_, i) => colors[i % colors.length])
+                .attr('stroke', document.documentElement.classList.contains('dark') ? '#0d1122' : '#ffffff')
+                .attr('stroke-width', 2);
+
+            svg.append('text')
+                .attr('text-anchor', 'middle')
+                .attr('dy', '-0.1em')
+                .attr('fill', document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a')
+                .style('font-family', 'JetBrains Mono, monospace')
+                .style('font-weight', '800')
+                .style('font-size', '20px')
+                .text(totalSets);
+
+            svg.append('text')
+                .attr('text-anchor', 'middle')
+                .attr('dy', '1.2em')
+                .attr('fill', '#94a3b8')
+                .style('font-size', '10px')
+                .style('text-transform', 'uppercase')
+                .text('Total Sets');
+
+            legend.innerHTML = entries.map((d, i) => `
+                <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-[#131933]/80">
+                    <div class="flex items-center gap-1.5 truncate">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${colors[i % colors.length]}"></span>
+                        <span class="truncate font-medium">${d.muscle}</span>
+                    </div>
+                    <span class="font-mono font-bold text-slate-500 dark:text-slate-300">${d.sets}</span>
+                </div>
+            `).join('');
+        }
+
+        // --- 12. HISTORY TAB RENDERING ---
+        function renderHistory() {
+            const list = document.getElementById('history-list');
+            if (!list) return;
+
+            if (!state.history || state.history.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-14 bg-white dark:bg-[#0d1122] rounded-3xl border border-dashed border-slate-300 dark:border-cyan-500/30">
+                        <p class="font-bold text-base">No Sessions Logged Yet</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Your completed workouts and personal records will appear here starting from Session 1.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = state.history.map((w, idx) => {
+                const vol = w.exercises.reduce((acc, ex) => acc + ex.sets.reduce((sAcc, s) => sAcc + s.weight * s.reps, 0), 0);
+                return `
+                <div class="bg-white dark:bg-[#0d1122] p-5 rounded-3xl border border-slate-200 dark:border-cyan-500/20 shadow-sm space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-bold text-lg">${w.title}</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">${new Date(w.date).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })} • Duration: ${w.duration || 54} min • Volume: <span class="font-mono font-bold text-cyan-500 dark:text-cyan-400">${Math.round(formatWeight(vol)).toLocaleString()} ${state.unit}</span></p>
+                        </div>
+                        <button onclick="repeatHistorySession(${idx})" class="px-3.5 py-2 rounded-xl bg-cyan-50 dark:bg-cyan-500/15 border border-transparent dark:border-cyan-400/25 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-100 dark:hover:bg-cyan-500/25 text-xs font-bold flex items-center gap-1.5 self-start transition">
+                            <i data-lucide="repeat" class="w-3.5 h-3.5"></i> Load Into Logger
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2 border-t border-slate-100 dark:border-cyan-500/15">
+                        ${w.exercises.map(ex => `
+                            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#131933]/80 text-xs">
+                                <div class="font-bold text-slate-800 dark:text-slate-200 mb-1">${ex.name}</div>
+                                <div class="text-slate-500 dark:text-slate-400 font-mono">
+                                    ${ex.sets.map(s => `${formatWeight(s.weight)}${state.unit}×${s.reps}`).join(', ')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `}).join('');
+            lucide.createIcons();
+        }
+
+        function clearAllLogsAndPBs() {
+            localStorage.removeItem('optimus_tracker_v1');
+            localStorage.removeItem('optimus_tracker_v2');
+            state.history = [];
+            applyTemplate(0, true);
+            saveState();
+            renderHistory();
+            renderDashboard();
+            showToast("Cleared all weights, history & PBs — starting fresh at Day 1!");
+        }
+
+        function repeatHistorySession(idx) {
+            const session = state.history[idx];
+            if (!session) return;
+            document.getElementById('workout-title').value = session.title;
+            state.activeWorkout = session.exercises.map((ex, i) => ({
+                id: Date.now() + i,
+                name: ex.name,
+                muscle: ex.muscle,
+                pair: '',
+                technique: 'Beat previous session reps or load • 1 RIR',
+                restSec: 90,
+                sets: ex.sets.map(s => ({ weight: s.weight, reps: s.reps, completed: false }))
+            }));
+            const dayIdx = session.title.includes("Day 2") ? 1 : session.title.includes("Day 3") ? 2 : 0;
+            updateQuickTemplateHighlight(dayIdx);
+            switchTab('logger');
+            renderActiveWorkout();
+            showToast(`Loaded "${session.title}"`);
+        }
+
+        function resetDemoData() {
+            state.history = generateDefaultHistory();
+            saveState();
+            renderHistory();
+            renderDashboard();
+            showToast("Restored 3-Day Full Body sample logs");
+        }
+
+        // --- 13. CALCULATORS (1RM & BARBELL PLATES) ---
+        function calculate1RM() {
+            const w = parseFloat(document.getElementById('calc-weight').value) || 0;
+            const r = parseInt(document.getElementById('calc-reps').value) || 1;
+            const oneRM = r <= 1 ? w : w * (1 + r / 30);
+            document.getElementById('calc-1rm-result').textContent = Math.round(oneRM * 10) / 10;
+
+            const pcts = [95, 90, 85, 80, 75, 70, 65, 60];
+            document.getElementById('calc-percentages').innerHTML = pcts.map(p => `
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-center">
+                    <div class="text-[11px] font-bold text-slate-400">${p}%</div>
+                    <div class="font-mono font-bold text-sm mt-0.5">${Math.round((oneRM * (p / 100)) * 2) / 2} <span class="text-[10px] font-normal">${state.unit}</span></div>
+                </div>
+            `).join('');
+        }
+
+        function calculatePlates() {
+            const target = parseFloat(document.getElementById('plate-target').value) || 0;
+            const barWeight = state.unit === 'kg' ? 20 : 45;
+            const plates = state.unit === 'kg'
+                ? [
+                    { w: 25, color: 'bg-rose-600', h: 'h-24' },
+                    { w: 20, color: 'bg-blue-600', h: 'h-24' },
+                    { w: 15, color: 'bg-amber-500', h: 'h-20' },
+                    { w: 10, color: 'bg-emerald-600', h: 'h-16' },
+                    { w: 5, color: 'bg-slate-200 text-slate-900', h: 'h-14' },
+                    { w: 2.5, color: 'bg-slate-700', h: 'h-12' },
+                    { w: 1.25, color: 'bg-slate-500', h: 'h-10' }
+                ]
+                : [
+                    { w: 45, color: 'bg-blue-600', h: 'h-24' },
+                    { w: 35, color: 'bg-amber-500', h: 'h-20' },
+                    { w: 25, color: 'bg-emerald-600', h: 'h-16' },
+                    { w: 10, color: 'bg-slate-200 text-slate-900', h: 'h-14' },
+                    { w: 5, color: 'bg-slate-700', h: 'h-12' },
+                    { w: 2.5, color: 'bg-slate-500', h: 'h-10' }
+                ];
+
+            const visual = document.getElementById('barbell-visual');
+            const summary = document.getElementById('plate-text-summary');
+
+            if (target <= barWeight) {
+                visual.innerHTML = `<div class="w-48 h-3 bg-slate-400 rounded-full"></div>`;
+                summary.textContent = `Empty Olympic Bar (${barWeight} ${state.unit})`;
+                return;
+            }
+
+            let perSide = (target - barWeight) / 2;
+            const loaded = [];
+            plates.forEach(p => {
+                while (perSide >= p.w - 0.001) {
+                    loaded.push(p);
+                    perSide -= p.w;
+                }
+            });
+
+            visual.innerHTML = `
+                <div class="flex items-center">
+                    <div class="w-12 h-3 bg-slate-400 rounded-l-full"></div>
+                    <div class="w-2.5 h-7 bg-slate-500 rounded-sm mr-0.5"></div>
+                    <div class="flex items-center gap-0.5">
+                        ${loaded.map(p => `
+                            <div class="${p.color} ${p.h} w-4 rounded-sm flex items-center justify-center text-[9px] font-mono font-bold text-white shadow">
+                                <span class="-rotate-90">${p.w}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="w-14 h-3.5 bg-slate-400 rounded-r-full ml-0.5"></div>
+                </div>
+            `;
+
+            summary.textContent = loaded.length
+                ? `Per Side: ${loaded.map(p => p.w).join(' + ')} ${state.unit}`
+                : `Empty Bar (${barWeight} ${state.unit})`;
+        }
+
+        function exportData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state.history, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", `optimus_training_log_${new Date().toISOString().slice(0, 10)}.json`);
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+            showToast("Exported Optimus workout log JSON");
+        }
+
+        // --- BOOTSTRAP APP ---
+        window.addEventListener('DOMContentLoaded', () => {
+            initHomeScreenAssets();
+            loadState();
+            if (state.theme === 'light') {
+                document.documentElement.classList.remove('dark');
+            }
+            document.getElementById('unit-toggle').textContent = state.unit.toUpperCase();
+            document.querySelectorAll('.unit-label').forEach(el => el.textContent = state.unit);
+
+            renderActiveWorkout();
+            renderDashboard();
+            calculate1RM();
+            calculatePlates();
+            lucide.createIcons();
+
+            // Support direct Home Screen shortcut launch (?day=1, ?day=2, ?day=3)
+            const params = new URLSearchParams(window.location.search);
+            const shortcutDay = parseInt(params.get('day'), 10);
+            if (shortcutDay >= 1 && shortcutDay <= 3) {
+                selectDayFullScreen(shortcutDay - 1);
+            }
+        });
+    </script>
+</body>
+</html>
+```
